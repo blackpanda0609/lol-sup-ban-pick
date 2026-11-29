@@ -17,12 +17,13 @@ try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document
 /* Layout: ヘッダー（データの状態）→ レーンタブ → タブごとのパネル。1カラム、最大幅 1000px */
 :root{
   /* 配色：白とうすいグレーを土台に、黒い文字と青緑のアクセント1色だけ（読みもののサイトのような落ち着いた見た目）。
-     文字はすべて背景に対して4.5:1以上。枠は色の差ではなく線で区切る */
-  --bg:#e9ecef; --surface:#ffffff; --fg:#08131a; --muted:#58636c; --line:#cfd5db;
-  --accent:#127566; --accent-soft:#e1f3ef;
-  --engage:#c0392b; --catch:#7b4bb5; --tank:#3a6ea5; --ench:#2a8a6a; --mage:#c46a1a;
+     文字はすべて背景に対して4.5:1以上。枠は色の差ではなく線で区切る。
+     真っ白は目に痛いので、枠は少し黄みのある生成り色、背景はそれより一段暗いグレーにして全体の明るさを落とす */
+  --bg:#dcdfdc; --surface:#f1f1ec; --fg:#1e2428; --muted:#4f5960; --line:#c4c9c6;
+  --accent:#0f6a5c; --accent-soft:#dceee8;
+  --engage:#c0392b; --catch:#7b4bb5; --tank:#31609a; --ench:#2a8a6a; --mage:#c46a1a;
   --dmg-ad:#e5392b; --dmg-ap:#2fa8e8; --dmg-true:#ffffff;
-  --good:#1a5cb0; --bad:#b3261e; --fighter:#8a6418; --assassin:#a3326f; --marks:#23798a;
+  --good:#1a58a8; --bad:#a8241c; --fighter:#8a6418; --assassin:#a3326f; --marks:#23798a;
   --display:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;
   --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
