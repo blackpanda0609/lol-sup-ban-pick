@@ -244,6 +244,8 @@ td.extra .chips{flex-wrap:nowrap}
 .link-st.ok{color:var(--good)}
 .link-dl{margin-left:auto;font-size:12px;color:var(--muted)}
 .needs-field{margin:0 0 10px}
+.needs-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.needs-note{font-size:12.5px}
 .link-dl:hover{color:var(--accent)}
 .bans{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .bans .side{padding:0;color:var(--muted)}
@@ -1409,7 +1411,8 @@ function buildLane(id,pos,label){
       <div class="s2b"></div>
       <details class="recs" open><summary>${J("迷ったら：おすすめから選ぶ","Not sure? Pick from the suggestions")}</summary>
       <div class="field needs-field">
-        <span class="flabel" id="${id}-n-l">${J("チームにほしいもの","What your team needs")} <span class="needs-note"></span></span>
+        <div class="needs-head"><span class="flabel" id="${id}-n-l">${J("チームにほしいもの","What your team needs")}</span><div class="lang mode-sw" role="group" aria-label="${J("選び方","How to choose")}"><button type="button" data-mode="auto" aria-pressed="true">${J("自動","Auto")}</button><button type="button" data-mode="manual" aria-pressed="false">${J("手動","Manual")}</button></div></div>
+        <span class="why needs-note"></span>
         <div class="needs-row lane-needs" role="group" aria-labelledby="${id}-n-l">
           <div class="ngroup"><span>${J("ダメージ","Damage")}</span>${DMG_NEEDS.map(n=>`<button type="button" class="tg" data-n="${n}" aria-pressed="false">${LANE_NEEDS[n]}</button>`).join("")}</div>
           <div class="ngroup"><span>${J("役割","Roles")}</span>${Object.keys(LANE_NEEDS).filter(n=>!DMG_NEEDS.includes(n)).map(n=>`<button type="button" class="tg" data-n="${n}" aria-pressed="false">${LANE_NEEDS[n]}</button>`).join("")}</div>
@@ -1451,7 +1454,8 @@ function buildLane(id,pos,label){
   const needs=new Set();
   let touched=false;
   const syncToggles=()=>root.querySelectorAll(".lane-needs [data-n]").forEach(x=>x.setAttribute("aria-pressed",needs.has(x.dataset.n)));
-  needsNote.addEventListener("click",e=>{if(e.target.closest("[data-auto]")){touched=false;draw();}});
+  // 自動：味方の構成から毎回選び直す ／ 手動：自分で押したものだけを使う（今の選択を引き継ぐ）
+  root.querySelector(".mode-sw").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;touched=b.dataset.mode==="manual";draw();});
   root.querySelector(".lane-needs").addEventListener("click",e=>{
     const b=e.target.closest("[data-n]");if(!b)return;const n=b.dataset.n;
     touched=true;
@@ -1476,7 +1480,8 @@ function buildLane(id,pos,label){
     // まだ誰も入っていないときは、構成の欄ごと隠して②を上に寄せる
     compEl.hidden=!allyC.n&&!enemyC.n;
     compEl.innerHTML=compHtml(allyC,J("味方（あなた以外）","Allies (excluding you)"))+compHtml(enemyC,J("敵","Enemy"));
-    needsNote.innerHTML=touched?`${J("手で選んでいます","Set manually")} <button type="button" class="linkbtn" data-auto>${J("自動に戻す","Back to auto")}</button>`:allyC.n>=2?J("味方の構成から、足りないものを自動で選んでいます（押して変えられます）","Auto-selected from what your team is missing (tap to change)"):J("味方を2人以上入れると、足りないものを自動で選びます","Enter 2+ allies to auto-select what your team is missing");
+    root.querySelectorAll(".mode-sw [data-mode]").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.mode==="manual")===touched));
+    needsNote.innerHTML=touched?J("手動：押したものだけを条件にします。何も選ばなければ、足りないものは考えずに提案します","Manual: only what you select is used. Select nothing to ignore team needs"):allyC.n>=2?J("自動：味方の構成から、足りないものを選んでいます（ボタンを押すと手動に切り替わります）","Auto: picked from what your team is missing (tapping a button switches to manual)"):J("自動：味方を2人以上入れると、足りないものを選びます","Auto: enter 2+ allies to pick what your team is missing");
     // すでに選ばれているチャンプは候補にしない
     const taken=new Set([...Object.values(DRAFT.ally),...Object.values(DRAFT.enemy),...DRAFT.bans].filter(Boolean));
     // --- ステップ2：おすすめ ---
