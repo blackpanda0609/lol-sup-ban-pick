@@ -7,7 +7,7 @@
 <meta name="description" content="LoLのBP支援。JP・KRのエメラルド以上の試合データから、全レーンの対面勝率とbotの組み合わせ勝率、サポートのカウンターと構成の相性を引けます。">
 <meta property="og:title" content="BPノート">
 <meta property="og:description" content="全レーンの対面勝率とサポートのBP早見表">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1c4.5 4.5 7 8 7 11.5a7 7 0 0 1-14 0C9 9 11.5 5.5 16 1z' fill='%23774D78'/%3E%3Cellipse cx='16' cy='13' rx='4' ry='2.6' fill='%23F1E3C4'/%3E%3Ccircle cx='16' cy='13' r='1.4' fill='%23774D78'/%3E%3Crect x='14.6' y='19' width='2.8' height='8' rx='1' fill='%23774D78'/%3E%3Cpath d='M9 31h14l-2.5-4h-9z' fill='%23774D78'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1c4.5 4.5 7 8 7 11.5a7 7 0 0 1-14 0C9 9 11.5 5.5 16 1z' fill='%23127566'/%3E%3Cellipse cx='16' cy='13' rx='4' ry='2.6' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='13' r='1.4' fill='%23127566'/%3E%3Crect x='14.6' y='19' width='2.8' height='8' rx='1' fill='%23127566'/%3E%3Cpath d='M9 31h14l-2.5-4h-9z' fill='%23127566'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <script>
 // テーマ：自分で選んだものがあればそれを使い、なければ端末の設定に合わせる（描画前に決めてちらつきを防ぐ）
@@ -16,28 +16,29 @@ try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document
 <style>
 /* Layout: ヘッダー（データの状態）→ レーンタブ → タブごとのパネル。1カラム、最大幅 1000px */
 :root{
-  /* 配色：クリーム #F1E3C4・モーヴ #774D78・うす藤 #AF8EB1・セージ #B7D0CC をもとに、文字が4.5:1以上になるよう明るさを調整 */
-  --bg:#e8d5b0; --surface:#fdf9f0; --fg:#2e1f2f; --muted:#5c4b5f; --line:#d2bb92;
-  --accent:#774D78; --accent-soft:#efe1ef;
-  --engage:#c0392b; --catch:#7b4bb5; --tank:#365a72; --ench:#2a8a6a; --mage:#c46a1a;
+  /* 配色：白とうすいグレーを土台に、黒い文字と青緑のアクセント1色だけ（読みもののサイトのような落ち着いた見た目）。
+     文字はすべて背景に対して4.5:1以上。枠は色の差ではなく線で区切る */
+  --bg:#e9ecef; --surface:#ffffff; --fg:#08131a; --muted:#58636c; --line:#cfd5db;
+  --accent:#127566; --accent-soft:#e1f3ef;
+  --engage:#c0392b; --catch:#7b4bb5; --tank:#3a6ea5; --ench:#2a8a6a; --mage:#c46a1a;
   --dmg-ad:#e5392b; --dmg-ap:#2fa8e8; --dmg-true:#ffffff;
-  --good:#285f58; --bad:#9e2c48; --fighter:#8a6418; --assassin:#a3326f; --marks:#23798a;
+  --good:#1a5cb0; --bad:#b3261e; --fighter:#8a6418; --assassin:#a3326f; --marks:#23798a;
   --display:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;
   --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#140e15; --surface:#35283a; --fg:#F1E3C4; --muted:#c9b6ca; --line:#5a4560;
-  --accent:#d4aed6; --accent-soft:#3d2a42;
-  --engage:#ef6b5c; --catch:#b48de6; --tank:#AF8EB1; --ench:#5cc9a2; --mage:#eb9a4f;
+  --bg:#101214; --surface:#252a30; --fg:#e9ecee; --muted:#a7afb6; --line:#3a4047;
+  --accent:#41c9b4; --accent-soft:#15332e;
+  --engage:#ef6b5c; --catch:#b48de6; --tank:#8fb3d9; --ench:#5cc9a2; --mage:#eb9a4f;
   --dmg-ad:#ff5446; --dmg-ap:#5cc6ff; --dmg-true:#f4f6f8;
-  --good:#9ed3ca; --bad:#f0a0b4; --fighter:#d8b25a; --assassin:#e483bb; --marks:#6cc6d6; color-scheme:dark}}
+  --good:#5aa9ff; --bad:#ef6b5c; --fighter:#d8b25a; --assassin:#e483bb; --marks:#6cc6d6; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#140e15; --surface:#35283a; --fg:#F1E3C4; --muted:#c9b6ca; --line:#5a4560;
-  --accent:#d4aed6; --accent-soft:#3d2a42;
-  --engage:#ef6b5c; --catch:#b48de6; --tank:#AF8EB1; --ench:#5cc9a2; --mage:#eb9a4f;
+  --bg:#101214; --surface:#252a30; --fg:#e9ecee; --muted:#a7afb6; --line:#3a4047;
+  --accent:#41c9b4; --accent-soft:#15332e;
+  --engage:#ef6b5c; --catch:#b48de6; --tank:#8fb3d9; --ench:#5cc9a2; --mage:#eb9a4f;
   --dmg-ad:#ff5446; --dmg-ap:#5cc6ff; --dmg-true:#f4f6f8;
-  --good:#9ed3ca; --bad:#f0a0b4; --fighter:#d8b25a; --assassin:#e483bb; --marks:#6cc6d6; color-scheme:dark}
+  --good:#5aa9ff; --bad:#ef6b5c; --fighter:#d8b25a; --assassin:#e483bb; --marks:#6cc6d6; color-scheme:dark}
 [hidden]{display:none!important}
 /* 見た目には出さず、読み上げには残す（選んでいるタブと同じ内容の見出しなど） */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
