@@ -53,6 +53,8 @@ header p{color:var(--muted);margin:0;max-width:62ch}
 .h1row{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 .h1row .lead{flex:1 1 280px;font-size:13px;line-height:1.5}
 .hlinks{display:flex;align-items:center;gap:8px}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:34px;height:32px;padding:0 8px;font:inherit;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.ibtn:hover,.ibtn:focus-visible{color:var(--fg);border-color:var(--muted)}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .lang button{font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);background:none;border:0;padding:5px 11px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--accent-soft);color:var(--fg)}
@@ -404,7 +406,7 @@ td.extra .chips{flex-wrap:nowrap}
 <body>
 <div class="wrap">
 <header>
-  <div class="h1row"><h1 data-en="BP Note">BPノート</h1><p class="lead" data-en="<span>A pick &amp; ban helper for every role,</span> <span>based on JP/KR Emerald+ solo queue win rates.</span>"><span>JP・KRのエメラルド以上の</span><span>ソロランクの勝率をもとにした、</span><span>全レーンのBP支援ツールです。</span></p><div class="hlinks"><div class="lang theme" role="group" aria-label="テーマ" data-en-aria="Theme"><button type="button" data-theme-set="light" data-en="Light">ライト</button><button type="button" data-theme-set="dark" data-en="Dark">ダーク</button></div><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="ja">日本語</button><button type="button" data-lang="en">English</button></div><a class="gh" href="https://github.com/blackpanda0609/lol-sup-ban-pick" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div></div>
+  <div class="h1row"><h1 data-en="BP Note">BPノート</h1><p class="lead" data-en="<span>A pick &amp; ban helper for every role,</span> <span>based on JP/KR Emerald+ solo queue win rates.</span>"><span>JP・KRのエメラルド以上の</span><span>ソロランクの勝率をもとにした、</span><span>全レーンのBP支援ツールです。</span></p><div class="hlinks"><button type="button" class="ibtn theme-btn"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="ibtn lang-btn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lang-to"></span></button><a class="gh" href="https://github.com/blackpanda0609/lol-sup-ban-pick" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div></div>
   <div class="status" id="status"><span data-en="Loading data…">データを読み込み中…</span></div>
 </header>
 
@@ -441,21 +443,28 @@ if(EN){
 // ライト／ダーク：押したほうに切り替えて覚える（再読み込みはしない）
 const DARK_MQ=matchMedia("(prefers-color-scheme:dark)");
 const themeNow=()=>document.documentElement.dataset.theme||(DARK_MQ.matches?"dark":"light");
-const syncThemeBtns=()=>document.querySelectorAll("[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.themeSet===themeNow()));
-document.querySelectorAll("[data-theme-set]").forEach(b=>b.addEventListener("click",()=>{
-  document.documentElement.dataset.theme=b.dataset.themeSet;
-  try{localStorage.setItem("bp-theme",b.dataset.themeSet);}catch(e){}
+// ボタンは1つ：今がライトなら月（押すとダーク）、ダークなら太陽（押すとライト）を出す
+const syncThemeBtns=()=>document.querySelectorAll(".theme-btn").forEach(b=>{
+  const next=themeNow()==="dark"?"light":"dark",lb=next==="dark"?J("ダークモードにする","Switch to dark mode"):J("ライトモードにする","Switch to light mode");
+  b.querySelector(".i-moon").style.display=next==="dark"?"":"none";b.querySelector(".i-sun").style.display=next==="light"?"":"none";
+  b.setAttribute("aria-label",lb);b.title=lb;
+});
+document.querySelectorAll(".theme-btn").forEach(b=>b.addEventListener("click",()=>{
+  const next=themeNow()==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=next;
+  try{localStorage.setItem("bp-theme",next);}catch(e){}
   syncThemeBtns();
 }));
 DARK_MQ.addEventListener("change",syncThemeBtns);
 syncThemeBtns();
-document.querySelectorAll(".lang [data-lang]").forEach(b=>{
-  b.setAttribute("aria-pressed",b.dataset.lang===LANG);
+// 言語も地球のアイコン1つで、押すたびに日本語⇔英語を切り替える（横に切り替え先を小さく出す）
+document.querySelectorAll(".lang-btn").forEach(b=>{
+  const to=LANG==="ja"?"en":"ja",lb=to==="en"?"English":"日本語";
+  b.setAttribute("aria-label",lb);b.title=lb;b.querySelector(".lang-to").textContent=to==="en"?"EN":"JA";
   b.addEventListener("click",()=>{
-    if(b.dataset.lang===LANG)return;
     const qs=new URLSearchParams(location.search);qs.delete("lang");
     // 保存できないブラウザでは URL で言語を持ち回る
-    try{localStorage.setItem("bp-lang",b.dataset.lang);}catch(e){qs.set("lang",b.dataset.lang);}
+    try{localStorage.setItem("bp-lang",to);}catch(e){qs.set("lang",to);}
     // 同じ URL への移動はページ内の移動として扱われ、読み込み直されないので、URL を書き換えてから reload する
     history.replaceState(null,"",location.pathname+(qs.toString()?"?"+qs:"")+location.hash);
     location.reload();
