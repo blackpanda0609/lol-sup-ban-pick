@@ -2,8 +2,8 @@
  "patches": [
   {
    "patch": "16.23",
-   "matches": 131741,
-   "updated": "2026-11-29T12:59:18Z"
+   "matches": 138370,
+   "updated": "2026-11-30T02:07:00Z"
   },
   {
    "patch": "16.22",
