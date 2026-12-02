@@ -213,6 +213,7 @@ td.extra .chips{flex-wrap:nowrap}
 .side{font-size:12px;font-weight:700;padding-bottom:10px}
 .bline.ally .side{color:var(--tank)}.bline.enemy .side{color:var(--bad)}
 .slot{display:grid;gap:3px;min-width:0;position:relative}
+.enemy-note{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
 .slot-l{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
 .slot .pbtn{padding:5px 6px;font-size:12.5px;gap:6px}
 .slot .pbtn::after{display:none}
@@ -1024,8 +1025,13 @@ const DRAFT={ally:{},enemy:{},bans:[]};
 const BRIDGE="http://127.0.0.1:8899/draft";
 const LINK={on:false,timer:null,last:"",tabSet:false};
 // 敵のロールはわからないので、そのチャンプがよく使われるロールから、全員の組み合わせでいちばん自然な割り振りを選ぶ
-function assignRoles(ids,roles){
+// fixed：利用者が手で直したロール（チャンプ→ロール）。そこは固定して、残りだけを推定する
+const ENEMY_FIX={};
+function assignRoles(ids,roles,fixed={}){
   const res={};ids=ids.slice(0,roles.length);if(!ids.length)return res;
+  ids.forEach(k=>{const r=fixed[k];if(r&&roles.includes(r)&&!res[r])res[r]=k;});
+  const done=Object.values(res);
+  if(done.length){roles=roles.filter(r=>!res[r]);ids=ids.filter(k=>!done.includes(k));if(!ids.length)return res;}
   const ps=ids.map(k=>{const d=roles.map(r=>((((ST.lanes[r]||{}).champs||{})[k]||[0])[0])+.5),t=d.reduce((a,b)=>a+b,0);return d.map(x=>Math.log(x/t));});
   let best=-Infinity,bestA=null;const used=roles.map(()=>false),cur=[];
   (function rec(i,sc){
@@ -1041,7 +1047,7 @@ async function pollLink(){
   try{d=await (await fetch(BRIDGE,{cache:"no-store"})).json();}
   catch(e){linkStatus(J("連携ソフトが見つかりません（BPNoteLink.exe をダブルクリックしてください）","Link app not found (double-click BPNoteLink.exe)"),false);return;}
   if(!d.client){linkStatus(J("LoL クライアントが見つかりません","LoL client not found"),false);return;}
-  if(!d.champSelect){linkStatus(J("連携中：チャンプ選択を待っています","Linked: waiting for champ select"),true);LINK.tabSet=false;return;}
+  if(!d.champSelect){linkStatus(J("連携中：チャンプ選択を待っています","Linked: waiting for champ select"),true);LINK.tabSet=false;for(const k in ENEMY_FIX)delete ENEMY_FIX[k];return;}
   linkStatus(J("連携中：チャンプ選択の内容を反映しています","Linked: syncing champ select"),true);
   const sig=JSON.stringify(d);if(sig===LINK.last)return;LINK.last=sig;
   ROLES.forEach(r=>{delete DRAFT.ally[r];delete DRAFT.enemy[r];});
@@ -1053,7 +1059,7 @@ async function pollLink(){
   });
   // ノーマルなど、味方のロールも決まっていないときは推定する
   if(noPos.length)Object.assign(DRAFT.ally,assignRoles(noPos,ROLES.filter(r=>!DRAFT.ally[r]&&r!==myPos)));
-  Object.assign(DRAFT.enemy,assignRoles(d.enemy||[],ROLES));
+  Object.assign(DRAFT.enemy,assignRoles(d.enemy||[],ROLES,ENEMY_FIX));
   DRAFT.bans=d.bans||[];
   // 自分のロールのタブに切り替え（最初の1回だけ）、自分のピックを入れる
   const tab=LANES.find(([,p])=>p===myPos);
@@ -1405,6 +1411,7 @@ function buildLane(id,pos,label){
         ${["ally","enemy"].map(side=>`<div class="bline ${side}"><span class="side">${side==="ally"?J("味方","Ally"):J("敵","Enemy")}</span>${ROLES.map(r=>side==="ally"&&r===pos?`<div class="slot me"><span class="slot-l">${POSLABEL[r]}</span><div class="me-mirror"></div></div>`:`<div class="slot" data-side="${side}" data-pos="${r}"><span class="slot-l" id="${id}-${side}-${r}">${POSLABEL[r]}</span></div>`).join("")}</div>`).join("")}
         <div class="bans"></div>
       </div>
+      <p class="enemy-note" hidden>${J("敵のロールは、よく使われるロールからの推定です。違うときは、正しい枠でそのチャンプを選び直すと入れ替わります（連携中も保持）。","Enemy roles are guessed from each champion's usual role. If one is wrong, pick that champion in the correct slot and the two swap (kept while linked).")}</p>
       <div class="comp"></div>`)}
     ${step(2,J("ピックを決める","Lock in your pick"),J("使うチャンプを選ぶ。迷ったら下のおすすめから","Choose your champion. Not sure? Use the suggestions below"),`
       <div class="mypick"><div class="field"><span class="flabel" id="${id}-m-l">${J("自分のピック","Your pick")}</span></div></div>
@@ -1432,10 +1439,16 @@ function buildLane(id,pos,label){
   };
   const slots=[...root.querySelectorAll(".slot[data-side]")].map(el=>{
     const side=el.dataset.side,r=el.dataset.pos;
-    const p=makePicker(el,`${id}-${side}-${r}`,itemsOf(ST.lanes[r]||{champs:{}}),v=>{DRAFT[side][r]=v;redrawAll();});
+    // 同じチームの別の枠にいるチャンプを選んだら、2つの枠を入れ替える（敵のロール推定の直し）
+    const p=makePicker(el,`${id}-${side}-${r}`,itemsOf(ST.lanes[r]||{champs:{}}),v=>{
+      const T=DRAFT[side],old=T[r]||"",r2=v?ROLES.find(x=>x!==r&&T[x]===v):null;
+      if(r2){if(old)T[r2]=old;else delete T[r2];}
+      if(v)T[r]=v;else delete T[r];
+      if(side==="enemy"){if(v)ENEMY_FIX[v]=r;if(r2&&old)ENEMY_FIX[old]=r2;}
+      redrawAll();});
     return {side,r,p};
   });
-  const mirror=root.querySelector(".me-mirror"),compEl=root.querySelector(".comp"),needsNote=root.querySelector(".needs-note"),bansEl=root.querySelector(".bans");
+  const mirror=root.querySelector(".me-mirror"),compEl=root.querySelector(".comp"),enemyNote=root.querySelector(".enemy-note"),needsNote=root.querySelector(".needs-note"),bansEl=root.querySelector(".bans");
   root.querySelector(".link-on").addEventListener("change",e=>setLink(e.target.checked));
   // 「操作が簡単なチャンプを優先」は全ロール共通
   root.querySelector(".easy-on").addEventListener("change",e=>{
@@ -1443,7 +1456,7 @@ function buildLane(id,pos,label){
     document.querySelectorAll(".easy-on").forEach(x=>{x.checked=EASY;});
     Object.values(lanePanels).forEach(p=>p.draw());
   });
-  root.querySelector(".draft-reset").addEventListener("click",()=>{ROLES.forEach(r=>{delete DRAFT.ally[r];delete DRAFT.enemy[r];});DRAFT.bans=[];Object.values(lanePanels).forEach(p=>{p.resetNeeds&&p.resetNeeds();p.setPick&&p.setPick("");});redrawAll();});
+  root.querySelector(".draft-reset").addEventListener("click",()=>{ROLES.forEach(r=>{delete DRAFT.ally[r];delete DRAFT.enemy[r];});for(const k in ENEMY_FIX)delete ENEMY_FIX[k];DRAFT.bans=[];Object.values(lanePanels).forEach(p=>{p.resetNeeds&&p.resetNeeds();p.setPick&&p.setPick("");});redrawAll();});
   const pm=makePicker(root.querySelector(`#${id}-m-l`).parentElement,`${id}-m-l`,itemsOf(L),draw);
   const s2=root.querySelector(".s2"),s2b=root.querySelector(".s2b"),s3=root.querySelector(".s3"),s4=root.querySelector(".s4"),s5=root.querySelector(".s5"),recs=root.querySelector(".recs");
   let lastM="";
@@ -1479,6 +1492,7 @@ function buildLane(id,pos,label){
     syncToggles();
     // まだ誰も入っていないときは、構成の欄ごと隠して②を上に寄せる
     compEl.hidden=!allyC.n&&!enemyC.n;
+    enemyNote.hidden=!enemyC.n;
     compEl.innerHTML=compHtml(allyC,J("味方（あなた以外）","Allies (excluding you)"))+compHtml(enemyC,J("敵","Enemy"));
     root.querySelectorAll(".mode-sw [data-mode]").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.mode==="manual")===touched));
     needsNote.innerHTML=touched?J("手動：押したものだけを条件にします。何も選ばなければ、足りないものは考えずに提案します","Manual: only what you select is used. Select nothing to ignore team needs"):allyC.n>=2?J("自動：味方の構成から、足りないものを選んでいます（ボタンを押すと手動に切り替わります）","Auto: picked from what your team is missing (tapping a button switches to manual)"):J("自動：味方を2人以上入れると、足りないものを選びます","Auto: enter 2+ allies to pick what your team is missing");
