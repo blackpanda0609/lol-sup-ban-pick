@@ -401,6 +401,22 @@ td.extra .chips{flex-wrap:nowrap}
 .arrow{color:var(--muted);font-weight:700}
 .kc{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 8px 0 2px;border:1px solid var(--line);border-radius:6px;font-family:var(--mono);font-weight:700;background:var(--bg)}
 .kc img{width:24px;height:24px;border-radius:4px}
+.cd-card{grid-column:1/-1}
+.cd-t{display:grid;gap:0;margin:2px 0 10px}
+.cd-row{display:grid;grid-template-columns:minmax(130px,1.1fr) repeat(4,minmax(0,1fr));gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.cd-row:first-child{border-top:0}
+.cd-who{display:flex;align-items:center;gap:8px;min-width:0}
+.cd-who span{display:grid;min-width:0}
+.cd-who b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd-who small{font-size:11.5px;color:var(--muted)}
+.cd-load{grid-column:2/-1;font-size:12.5px;color:var(--muted)}
+.cd-c{display:flex;align-items:center;gap:6px;min-width:0;color:var(--muted);font-size:12.5px}
+.cd-k{display:inline-flex;align-items:center;gap:3px;flex:none;font-family:var(--mono);font-weight:700;font-size:12px}
+.cd-k img{width:22px;height:22px;border-radius:4px}
+.cd-v{font-family:var(--mono);line-height:1.35;min-width:0}
+.cd-c.key{color:var(--fg)}
+.cd-c.key .cd-v{font-weight:700}
+@media (max-width:560px){.cd-row{grid-template-columns:repeat(4,minmax(0,1fr))}.cd-who{grid-column:1/-1}.cd-load{grid-column:1/-1}}
 .kc:not(:has(img)){padding:0 9px}
 .note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin:0}
 .note + .note{border-top:none;padding-top:0}
@@ -784,6 +800,29 @@ function enemyCard(L,E,M){
     </div>${x.ctr.length?`<p class="why" style="margin:0">${J("データ上の苦手な相手：","Counters in the data: ")}${x.ctr.map(([k,rr])=>`${nm(k)}${PAR(pct(rr))}`).join(J("、",", "))}</p>`:""}
     <p class="why" style="margin:0;font-size:12px">${J("射程・分類はRiotの公式データ、それ以外は集めた試合データから自動で判定しています。","Range and class come from Riot's official data; everything else is derived automatically from collected games.")}</p>`;
   return `<div class="card ep-card"><h3>${J(`対面：${icK(E)}${nm(E)}の強みと弱点`,`Lane opponent: ${icK(E)}${nm(E)} strengths & weaknesses`)}</h3>${body}</div>`;
+}
+
+// レーンで向き合う相手と隣の味方の、スキルのクールダウン（Data Dragon・スキルヘイスト0の値）。
+// 太字は特に見ておきたいもの：ウルトと、行動妨害のある通常スキル（説明文から判定）
+const CC_RE=EN?/stun|snare|root|knock(s|ing)? ?(up|back|aside)|airborne|pull|suppress|charm|taunt|fear|flee|sleep|polymorph|silence/i:/スタン(?!ガン)|スネア|拘束|ノックアップ|打ち上げ|ノックバック|弾き飛ば|引き寄せ|サプレッション|魅了|挑発|恐怖|睡眠|眠ら|変身させ|サイレンス/;
+function cdCard(rows){
+  rows=rows.filter(([k])=>k&&BYKEY[k]);if(!rows.length)return "";
+  rows.forEach(([k])=>loadChampSpells(k));
+  const cdOf=sp=>(sp.cooldown||[]).map(Number);
+  const line=([k,who])=>{
+    const s=CHSP[k];
+    if(!s||typeof s!=="object")return `<div class="cd-row"><div class="cd-who">${icK(k)}<span><b>${nm(k)}</b><small>${who}</small></span></div><div class="cd-load">${s===null?J("読み込めませんでした","Couldn't load"):J("読み込み中…","Loading…")}</div></div>`;
+    // 行動妨害（スタン・引き寄せなど）を持つ通常スキルを優先。なければ、いちばんCDが長いもの（12秒以上）
+    const cc=["Q","W","E"].filter(x=>CC_RE.test(plain(s[x].description)));
+    const basic=["Q","W","E"].map(x=>[x,cdOf(s[x])[0]||0]).sort((a,b)=>b[1]-a[1])[0];
+    const key=new Set(["R"].concat(cc.length?cc:basic[1]>=12?[basic[0]]:[]));
+    const cell=x=>{const sp=s[x];const v=cdOf(sp).map(n=>+n.toFixed(1));const ammo=+sp.maxammo>0;
+      const txt=ammo?J(`チャージ式（${sp.maxammo}回）`,`${sp.maxammo} charges`):!v.some(n=>n>0)?"—":v.every(n=>n===v[0])?String(v[0]):v.join("/<wbr>");
+      return `<div class="cd-c${key.has(x)?" key":""}" tabindex="0" data-tip-h="${x}${COL}${sp.name}" data-tip="${plain(sp.description)}"><span class="cd-k"><img src="${DDC}/${DD}/img/spell/${sp.image.full}" alt="" loading="lazy">${x}</span><span class="cd-v">${txt}</span></div>`;};
+    return `<div class="cd-row"><div class="cd-who">${icK(k)}<span><b>${nm(k)}</b><small>${who}</small></span></div>${["Q","W","E","R"].map(cell).join("")}</div>`;
+  };
+  return `<div class="card cd-card"><h3>${J("スキルのクールダウン（秒）","Ability cooldowns (sec)")}</h3><div class="cd-t">${rows.map(line).join("")}</div>
+    <p class="why" style="margin:0;font-size:12px">${J("スキルヘイスト0のときの、ランク1から最大ランクまでの値です。太字は特に見ておきたいスキル（ウルトと、スタンや引き寄せなどの行動妨害があるスキル）。データはRiotのData Dragonで、実際の値と少し違うことがあります。","Values from rank 1 to max rank with 0 ability haste. Bold marks the ones worth tracking (the ultimate and abilities with crowd control). Data from Riot's Data Dragon; may differ slightly from the live game.")}</p></div>`;
 }
 
 // 隣（ADC⇔サポート）の強い時間帯：どの時間帯に合わせて動けばいいかを、ひとことで添える
@@ -1552,7 +1591,13 @@ function buildLane(id,pos,label){
     }
     // --- ステップ4：試合の勝ち筋（味方は自分のピックを含めて考える） ---
     // 対面の強み・弱点はピックを決めるときではなくレーン戦の準備なので、ステップ④の先頭に置く
-    s5.innerHTML=(E?`<div class="results" style="margin-bottom:12px">${enemyCard(L,E,M)}</div>`:"")+planHtml({...DRAFT.ally,[pos]:M||DRAFT.ally[pos]||""},DRAFT.enemy,M);
+    // レーンの相手（BOT・SUPなら2対2）と隣の味方のスキルCD
+    const cdRows=[[M,J("あなた","You")]];
+    if(partner)cdRows.push([AL,J(`味方の${partner[1]}`,`Ally ${partner[1]}`)]);
+    cdRows.push([E,J("対面","Lane opponent")]);
+    if(partner)cdRows.push([DRAFT.enemy[partner[0]]||"",J(`敵の${partner[1]}`,`Enemy ${partner[1]}`)]);
+    const cdH=cdCard(cdRows);
+    s5.innerHTML=(E||cdH?`<div class="results" style="margin-bottom:12px">${E?enemyCard(L,E,M):""}${cdH}</div>`:"")+planHtml({...DRAFT.ally,[pos]:M||DRAFT.ally[pos]||""},DRAFT.enemy,M);
     // --- ステップ3・5 ---
     if(!M){s3.innerHTML=s4.innerHTML=empty(J("ステップ2でピックを決めると表示されます。","Shown once you choose your pick in step 2."));}
     else{const [a,b]=buildSteps(pos,M);s3.innerHTML=a;s4.innerHTML=b;}
@@ -1718,7 +1763,7 @@ function loadChampSpells(key){
   CHSP[key]="loading";
   getJSON(`${DDC}/${DD}/data/${DD_LANG}/champion/${c.id}.json`).then(d=>{
     const sp=d.data[c.id].spells;
-    CHSP[key]={Q:sp[0],W:sp[1],E:sp[2]};
+    CHSP[key]={Q:sp[0],W:sp[1],E:sp[2],R:sp[3]};
     Object.values(lanePanels).forEach(p=>p.draw());
   }).catch(()=>{CHSP[key]=null;});
 }
