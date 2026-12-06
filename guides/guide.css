@@ -1,0 +1,104 @@
+/* チャンプ別ガイドの共通スタイル。BPノート本体と同じ配色・書体（空のグラデーション＋浮いたパネル、金色のアクセント1色、勝率は青＝良い／赤＝悪い） */
+:root{--bg:#e2eaf2;--surface:#f7f8fa;--fg:#1e2430;--muted:#4f5966;--line:#c8d3e0;--accent:#855400;--accent-soft:#f5e9cf;--good:#1a58a8;--bad:#a8241c;
+  --bg-top:#b9d6f2;--bg-mid:#d9e7f5;--bg-bot:#edf1f6;--shadow:0 8px 28px -6px rgba(40,80,140,.18),0 2px 6px -1px rgba(20,28,40,.06);
+  --display:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;--body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1222;--surface:#1c2333;--fg:#e9ecf2;--muted:#a9b1bf;--line:#343f55;--accent:#f0c25a;--accent-soft:#3a3018;--good:#5aa9ff;--bad:#ef6b5c;--bg-top:#050914;--bg-mid:#0a1124;--bg-bot:#111a30;--shadow:0 8px 28px -4px rgba(0,0,0,.55),0 0 0 1px rgba(150,180,255,.05);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1222;--surface:#1c2333;--fg:#e9ecf2;--muted:#a9b1bf;--line:#343f55;--accent:#f0c25a;--accent-soft:#3a3018;--good:#5aa9ff;--bad:#ef6b5c;--bg-top:#050914;--bg-mid:#0a1124;--bg-bot:#111a30;--shadow:0 8px 28px -4px rgba(0,0,0,.55),0 0 0 1px rgba(150,180,255,.05);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 35%,var(--bg-bot) 100%) fixed;background-color:var(--bg-bot);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.7;overflow-x:clip}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.5vw,40px)}
+h2{font-size:clamp(20px,2.6vw,24px);margin-bottom:4px}
+h3{font-size:16px;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.back:hover,.back:focus-visible{color:var(--fg);border-color:var(--muted);outline:none}
+.st{font-size:13px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.who img{width:64px;height:64px;border-radius:12px;border:1px solid var(--line)}
+.who p{color:var(--muted);font-size:14px;line-height:1.5}
+.lead{margin:10px 0 16px;max-width:34em}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.f{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.f b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(18px,2.4vw,22px);white-space:nowrap}
+.f span{font-size:12.5px;color:var(--muted)}
+/* ヒーロー右側：このチャンプの勝ち方を3つ */
+.wins{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:w}
+.wins li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);counter-increment:w}
+.wins li::before{content:counter(w);font-family:var(--display);font-size:15px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--accent);color:var(--accent)}
+.wins b{display:block;font-size:15.5px}
+.wins span{font-size:13.5px;color:var(--muted);line-height:1.55;display:block}
+.wins-h{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
+nav.jump{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--bg-mid) 88%,transparent);backdrop-filter:blur(6px)}
+.hero,.card{box-shadow:var(--shadow)}
+nav.jump a{flex:none;text-decoration:none;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface)}
+nav.jump a:hover,nav.jump a:focus-visible{color:var(--fg);border-color:var(--muted);outline:none}
+section{padding:22px 0 6px}
+.sub{color:var(--muted);margin-bottom:12px;max-width:48em;font-size:14.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.sk{display:grid;gap:8px;align-content:start}
+.skh{display:flex;gap:10px;align-items:center}
+.skh img{width:42px;height:42px;border-radius:8px}
+.key{font-family:var(--display);font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px}
+.cd{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.sk p{font-size:14.5px}
+.evo{font-size:13.5px;border-top:1px dashed var(--line);padding-top:6px}
+.evo b{color:var(--accent)}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stop{display:grid;gap:4px;align-content:start}
+.lv{font-size:13px;color:var(--muted);font-weight:700}
+.big{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}
+.big img{width:38px;height:38px;border-radius:8px}
+.stop p{font-size:14px}
+.alt{margin-top:10px;font-size:14.5px}
+.combo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;padding:0;margin:0}
+.combo li{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:14.5px}
+.combo li img{width:28px;height:28px;border-radius:6px}
+.combo li.hot{border-color:var(--accent)}
+.combo li.ar{border:0;background:none;padding:0;color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14.5px}
+.track{position:relative;height:20px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0}
+.track::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--muted)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.note{font-size:12.5px;color:var(--muted)}
+.phase{display:grid;gap:10px}
+.phase div{border-left:3px solid var(--line);padding-left:12px;font-size:14.5px}
+.phase b{display:block}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.brow:first-child{padding-top:0}
+.brow:last-child{border-bottom:0;padding-bottom:0}
+.brow>span{font-weight:700;font-size:14.5px}
+.its{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.it{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.it img{width:32px;height:32px;border-radius:6px}
+.arw{color:var(--muted)}
+.meta{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.mu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mu ul{list-style:none;padding:0;margin:6px 0 0}
+.mu li{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.mu li img{width:28px;height:28px;border-radius:6px}
+.mu li b{font-variant-numeric:tabular-nums}
+.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.check li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.btn{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+/* ほかのチャンプのガイドへ */
+.others{display:flex;flex-wrap:wrap;gap:8px}
+.others a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg)}
+.others a:hover,.others a:focus-visible{border-color:var(--accent);outline:none}
+.others a[aria-current]{border-color:var(--accent);color:var(--accent)}
+.others img{width:28px;height:28px;border-radius:50%}
+footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:28px;padding:16px 0 48px}
+footer p+p{margin-top:6px}
+@media (max-width:860px){.hero,.two{grid-template-columns:1fr}}
+@media (max-width:600px){.route,.mu{grid-template-columns:1fr}.brow{grid-template-columns:1fr;gap:6px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}

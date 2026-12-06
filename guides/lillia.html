@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リリア JG早見帳｜BPノート</title>
+<meta name="description" content="リリア（JG）を5分で確認できる解説。Qの当て方、Rで眠らせる順番、スキル、コンボ、ビルド、相性。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1c4.5 4.5 7 8 7 11.5a7 7 0 0 1-14 0C9 9 11.5 5.5 16 1z' fill='%23855400'/%3E%3Cellipse cx='16' cy='13' rx='4' ry='2.6' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='13' r='1.4' fill='%23855400'/%3E%3Crect x='14.6' y='19' width='2.8' height='8' rx='1' fill='%23855400'/%3E%3Cpath d='M9 31h14l-2.5-4h-9z' fill='%23855400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"876",id:"Lillia",slug:"lillia",name:"リリア",role:"APファイター",title:"はにかみ屋の花",
+  lead:"走り回りながらスキルを当て続けるチャンプです。当てるほど足が速くなり、ジャングルも速く回れます。「Qは外側で当てる」「パッシブを付けてからRで眠らせる」の2つだけ押さえておきましょう。",
+  wins:[
+    ["速く回る","スキルを当てるたびに足が速くなる。キャンプからキャンプへ走って、相手より早く狩る。"],
+    ["Qは外側で当てる","Qは円の端に当たった相手に確定ダメージが追加される。少し離れて振る。"],
+    ["Rでまとめて眠らせる","パッシブが付いた敵を全員眠らせる。集団戦の始まりにも、逃げるときにも使える。"]],
+  skillsH:"スキル：Qを当て続ける",
+  skillsSub:"QとEを当てて足を速くし、Wで大きく削り、Rで眠らせます。",
+  skills:[
+    ["P",null,"スキルを当てた相手に、最大体力に応じた継続ダメージ（夢のかけら）。Rで眠らせるには、これが付いている必要がある。"],
+    ["Q",0,"自分の周りにダメージ。円の外側にいる相手には確定ダメージが追加。",["自動","スキルを当てるたびに移動速度が上がり、重ねられる。"]],
+    ["W",1,"少し待ってから、周りにダメージ。真ん中にいた敵には大きなダメージ。"],
+    ["E",2,"種を投げて、当たった敵にダメージとスロウ。何にも当たらないと、壁か敵に当たるまで転がり続ける。"],
+    ["R",3,"パッシブが付いている敵全員を、眠気のあと眠らせる。眠った敵は、攻撃で起こされたときに追加ダメージを受ける。"]],
+  keys:{nav:"当て方",h:"Qは外側、Rは「付けてから」",
+    sub:"リリアのダメージは、スキルの当て方で大きく変わります。",
+    cards:[
+      {lv:"削る",sp:0,title:"Qの外側",txt:"相手が円の端にいると確定ダメージが追加。近づきすぎず、少し離れて振る。"},
+      {lv:"大きく削る",sp:1,title:"Wの真ん中",txt:"真ん中に当てると大ダメージ。Eのスロウや味方のCCで止まった相手に合わせる。"},
+      {lv:"眠らせる",sp:3,title:"Rは最後に押す",txt:"Rはパッシブが付いた敵にしか効かない。先にQやEを全員に当ててから押す。"}],
+    alt:"眠った相手は、攻撃すると起きます。起こす一発は、Wの真ん中か味方の大きいスキルにすると、追加ダメージを無駄にしません。"},
+  combo:{h:"コンボ：当てて、眠らせて、起こす",sub:"走りながらスキルを当て続けるのが基本。止まって殴り合うと弱いです。",
+    steps:[["Eで種を投げる",2],["Qを外側で当てる",0,true],["走りながらQを繰り返す",0],["Rで眠らせる",3,true],["Wの真ん中で起こす",1,true]],
+    alt:"集団戦では前に立たず、横から全員にQとEを当ててからR。追われているときも、Rで追ってくる敵を眠らせて逃げられます。"},
+  phases:[
+    ["序盤（〜6レベル）","ジャングルを速く回るのが得意。無理なガンクより、キャンプを狩ってレベルを先に上げる。"],
+    ["中盤（6〜11レベル）","Rが取れたら、レーンの小競り合いに走って合流。足の速さで人数有利を作る。"],
+    ["終盤（11レベル〜）","集団戦は横から入り、全員にスキルを当ててからR。止まらず動き続ける。"]],
+  checks:["相手JGは得意？苦手？（下の相性を見る）","最初のジャングルルートを決めた","Qは円の外側で当てる","Rの前に、敵にパッシブを付けておく","眠った相手はWの真ん中か、味方の大技で起こす","止まって殴り合わない。走りながら当てる"]
+};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

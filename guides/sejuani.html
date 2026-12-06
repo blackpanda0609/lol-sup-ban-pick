@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セジュアニ JG早見帳｜BPノート</title>
+<meta name="description" content="セジュアニ（JG）を5分で確認できる解説。凍傷とスタンのしくみ、スキル、コンボ、ビルド、相性。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1c4.5 4.5 7 8 7 11.5a7 7 0 0 1-14 0C9 9 11.5 5.5 16 1z' fill='%23855400'/%3E%3Cellipse cx='16' cy='13' rx='4' ry='2.6' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='13' r='1.4' fill='%23855400'/%3E%3Crect x='14.6' y='19' width='2.8' height='8' rx='1' fill='%23855400'/%3E%3Cpath d='M9 31h14l-2.5-4h-9z' fill='%23855400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"113",id:"Sejuani",slug:"sejuani",name:"セジュアニ",role:"タンク",title:"極北の激憤",
+  lead:"前に出て敵を止める、仕掛け役のタンクです。サポートで仕掛けていた感覚がそのまま使えます。「Wで凍傷をためてEでスタン」と「Rで集団戦を始める」の2つを押さえましょう。",
+  wins:[
+    ["Qで突進して打ち上げ","敵に向かって突進し、当たった相手を打ち上げる。ガンクも集団戦もここから。"],
+    ["Wで凍傷、Eでスタン","Wを当てて凍傷がたまったら、Eでスタン。何度も相手を止められる。"],
+    ["Rで集団戦を始める","最初に当たった敵をスタンさせ、周りの敵もスロウ。遠くからでも仕掛けられる。"]],
+  skillsH:"スキル：止めるのが仕事",
+  skillsSub:"Qで入り、Wで凍傷をためてEでスタン、Rで集団戦を始めます。",
+  skills:[
+    ["P",null,"しばらく戦っていないと鎧が付いて硬くなり、スロウも効かなくなる。自分がスタンさせた敵を殴ると、大きなダメージ。"],
+    ["Q",0,"敵に向かって突進して打ち上げる。敵のチャンピオンに当たると、そこで止まる。"],
+    ["W",1,"メイスを2回振って、ダメージとスロウ。当たった敵に凍傷がたまる。"],
+    ["E",2,"凍傷が最大までたまった敵チャンピオンを凍らせて、スタンさせる。"],
+    ["R",3,"ボーラを投げて、最初に当たった敵チャンピオンをスタン。周りの敵にはスロウ。"]],
+  keys:{nav:"止め方",h:"凍傷をためてスタン",
+    sub:"セジュアニは何度も敵を止められます。止めたあとに殴ると、パッシブで大きなダメージが出ます。",
+    cards:[
+      {lv:"入る",sp:0,title:"Qで突進",txt:"相手に向かって突進して打ち上げ。ガンクはこれで始める。"},
+      {lv:"ためる",sp:1,title:"Wで凍傷",txt:"2回振ってスロウと凍傷。凍傷が最大になればEが使える。"},
+      {lv:"止める",sp:2,title:"Eでスタン",txt:"凍傷が最大の相手をスタン。止めた相手を殴ると、パッシブで大ダメージ。"}],
+    alt:"戦う前はパッシブの鎧で硬い状態です。先に入っても倒れにくいので、味方より一歩前に立ちます。"},
+  combo:{h:"コンボ：突進 → 凍傷 → スタン",sub:"止めて、殴って、また止めるのが基本です。",
+    steps:[["Qで突進して打ち上げ",0,true],["Wで凍傷",1],["Eでスタン",2,true],["通常攻撃（パッシブ）","P"],["Rでもう一度止める",3]],
+    alt:"集団戦はRで始めるか、味方が近いときにQで入ります。味方が来ないうちに1人で入らないこと。"},
+  phases:[
+    ["序盤（〜6レベル）","ガンクはQで入ってW・Eで止め、レーナーに倒してもらう。"],
+    ["中盤（6〜11レベル）","Rが取れたら仕掛けやすくなる。サポートと一緒に視界を取り、ドラゴンの前で1人を捕まえる。"],
+    ["終盤（11レベル〜）","集団戦の始め役。Rで敵の大事なチャンプ（ADCやメイジ）を止める。"]],
+  checks:["相手JGは得意？苦手？（下の相性を見る）","レベル3でガンクに行くレーンを1つ決めた","Qで入る前に、味方がついて来られるか見る","W→Eでもう一度止める","Rは敵の大事なチャンプ（ADC・メイジ）に","1人で先に入りすぎない"]
+};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

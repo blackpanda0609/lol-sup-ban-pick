@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エリス JG早見帳｜BPノート</title>
+<meta name="description" content="エリス（JG）を5分で確認できる解説。人の姿と蜘蛛の姿の使い分け、スキル、コンボ、ビルド、相性。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1c4.5 4.5 7 8 7 11.5a7 7 0 0 1-14 0C9 9 11.5 5.5 16 1z' fill='%23855400'/%3E%3Cellipse cx='16' cy='13' rx='4' ry='2.6' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='13' r='1.4' fill='%23855400'/%3E%3Crect x='14.6' y='19' width='2.8' height='8' rx='1' fill='%23855400'/%3E%3Cpath d='M9 31h14l-2.5-4h-9z' fill='%23855400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"60",id:"Elise",slug:"elise",name:"エリス",role:"アサシン",title:"蜘蛛の女帝",
+  lead:"人の姿と蜘蛛の姿を切り替えて戦うチャンプです。人の姿で繭（E）を当ててスタンさせ、蜘蛛になって飛びかかるのが基本。序盤のガンクが強く、試合を早く動かすタイプです。",
+  wins:[
+    ["繭でスタン","人の姿のEを当てると相手はスタン。ガンクはこれが当たるかどうかで決まる。"],
+    ["スキルが2倍","人のQ・W・Eを撃ったら蜘蛛に変身して、蜘蛛のQ・W・Eも使う。"],
+    ["蜘蛛のEでかわす","蜘蛛のEで跳び上がっている間は攻撃を受けない。タワーの攻撃や大技をかわせる。"]],
+  skillsH:"スキル：2つの姿でQ・W・E",
+  skillsSub:"Rで姿を切り替えると、Q・W・Eが別のスキルになります。",
+  skills:[
+    ["P",null,"人の姿：スキルを当てるたびに子蜘蛛が生まれる。蜘蛛の姿：通常攻撃に追加ダメージと体力回復が付く。"],
+    ["Q",0,"人：相手の今の体力が多いほど痛い毒。",["蜘蛛","飛びかかって噛みつく。相手の今の体力が少ないほど痛い。"]],
+    ["W",1,"人：子蜘蛛を放ち、敵に近づくと爆発する。",["蜘蛛","自分と子蜘蛛の攻撃速度が上がる。"]],
+    ["E",2,"人：繭を投げて、最初に当たった敵をスタン。",["蜘蛛","跳び上がって、指定した敵のところへ降りる。跳んでいる間は攻撃を受けない。"]],
+    ["R",3,"人の姿と蜘蛛の姿を切り替える。蜘蛛は射程が短いぶん、足が速く、子蜘蛛が一緒に戦う。"]],
+  keys:{nav:"2つの姿",h:"人の姿で始めて、蜘蛛で仕上げる",
+    sub:"人の姿は遠くから当てる役、蜘蛛の姿は近づいて倒す役です。",
+    cards:[
+      {lv:"始める",sp:2,title:"人のE（繭）",txt:"当たればスタン。茂みや、相手から見えていない場所から投げると当たりやすい。"},
+      {lv:"削る",sp:0,title:"人のQとW",txt:"相手の体力が多いうちに人のQ。Wの子蜘蛛も一緒に当てる。"},
+      {lv:"仕上げる",sp:3,title:"蜘蛛に変身",txt:"蜘蛛のQは体力が減った相手ほど痛い。近づいて噛みつき、通常攻撃で回復する。"}],
+    alt:"蜘蛛のEは、離れた敵へ飛ぶのにも、攻撃をかわすのにも使えます。逃げ道として1回残しておくと安心です。"},
+  combo:{h:"コンボ：繭 → 人のスキル → 蜘蛛",sub:"人の姿のスキルを撃ち切ってから変身すると、ダメージを無駄にしません。",
+    steps:[["人のEで繭",2,true],["人のQ",0],["人のW",1],["Rで蜘蛛に変身",3],["蜘蛛のQで噛みつく",0,true],["蜘蛛のWで攻撃速度アップ",1],["通常攻撃",null]],
+    alt:"タワーの下まで追うときは、タワーに狙われたら蜘蛛のEで跳んで、攻撃を外させます。"},
+  phases:[
+    ["序盤（〜6レベル）","エリスは序盤が一番強い。レベル3から、繭を当てやすいレーンへガンクして有利を作る。"],
+    ["中盤（6〜11レベル）","ドラゴンやヴォイドグラブの周りで、1人を捕まえて倒す。"],
+    ["終盤（11レベル〜）","後半は前に出ると倒されやすい。繭で1人を捕まえて、味方に倒してもらう役に回る。"]],
+  checks:["相手JGは得意？苦手？（下の相性を見る）","レベル3でガンクに行くレーンを1つ決めた","繭（人のE）は相手の視界の外から投げる","人のスキルを撃ち切ってから蜘蛛に変身","逃げ道に蜘蛛のEを残しておく","後半は1人を捕まえる役"]
+};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

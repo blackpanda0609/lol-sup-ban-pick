@@ -106,6 +106,11 @@ section{padding:22px 0 6px}
 .check li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
 .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
 .btn{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.others{display:flex;flex-wrap:wrap;gap:8px}
+.others a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg)}
+.others a:hover,.others a:focus-visible{border-color:var(--accent);outline:none}
+.others a[aria-current]{border-color:var(--accent);color:var(--accent)}
+.others img{width:28px;height:28px;border-radius:50%}
 footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:28px;padding:16px 0 48px}
 footer p+p{margin-top:6px}
 @media (max-width:860px){.hero,.two{grid-template-columns:1fr}}
@@ -221,6 +226,11 @@ footer p+p{margin-top:6px}
     <p class="sub">ロード画面で上から確認。チェックはこのブラウザにだけ残ります。</p>
     <ul class="check" id="checks"></ul>
     <p style="margin-top:8px"><button type="button" class="btn" id="reset">チェックを外す</button></p>
+  </section>
+
+  <section id="others">
+    <h2>ほかのガイド</h2>
+    <div class="others"><a href="khazix.html" aria-current="page"><img class="dd" data-img="champion/Khazix.png" alt="">カ＝ジックス</a><a href="reksai.html"><img class="dd" data-img="champion/RekSai.png" alt="">レク＝サイ</a><a href="lillia.html"><img class="dd" data-img="champion/Lillia.png" alt="">リリア</a><a href="zyra.html"><img class="dd" data-img="champion/Zyra.png" alt="">ザイラ</a><a href="elise.html"><img class="dd" data-img="champion/Elise.png" alt="">エリス</a><a href="sejuani.html"><img class="dd" data-img="champion/Sejuani.png" alt="">セジュアニ</a></div>
   </section>
 
   <footer>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ザイラ JG早見帳｜BPノート</title>
+<meta name="description" content="ザイラ（JG）を5分で確認できる解説。植物の育て方、スキル、コンボ、ビルド、相性。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1c4.5 4.5 7 8 7 11.5a7 7 0 0 1-14 0C9 9 11.5 5.5 16 1z' fill='%23855400'/%3E%3Cellipse cx='16' cy='13' rx='4' ry='2.6' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='13' r='1.4' fill='%23855400'/%3E%3Crect x='14.6' y='19' width='2.8' height='8' rx='1' fill='%23855400'/%3E%3Cpath d='M9 31h14l-2.5-4h-9z' fill='%23855400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"143",id:"Zyra",slug:"zyra",name:"ザイラ",role:"メイジ",title:"茨の目覚め",
+  lead:"種から植物を育てて、植物にも戦わせるチャンプです。キャンプは植物に手伝わせて狩り、戦いは遠くから。「種の近くでQかEを使う」ことと、「Eの根を当ててからガンク」の2つを押さえましょう。",
+  wins:[
+    ["植物と一緒に戦う","種の近くでQかEを使うと植物が育ち、一緒に攻撃してくれる。キャンプもこれで速く狩れる。"],
+    ["Eで止めてからガンク","Eの根で相手を動けなくする。ガンクはこれが当たるかどうかで決まる。"],
+    ["Rで打ち上げ","敵が固まったところにR。範囲の植物も強くなる。"]],
+  skillsH:"スキル：種＋QかEで植物",
+  skillsSub:"Wで種を置き、その近くでQかEを使うと植物が育ちます。",
+  skills:[
+    ["P",null,"自分の周りに、ときどき種が生える。レベルが上がるほど早く生える。"],
+    ["Q",0,"範囲にトゲを生やしてダメージ。",["種の近く","遠くの敵を撃つ植物が育つ。"]],
+    ["W",1,"種を置く（最大60秒残る）。いくつか貯めておける。敵を倒すと、次の種が早くたまる。"],
+    ["E",2,"根を伸ばして、当たった敵にダメージを与え、動けなくする。",["種の近く","近くの敵を叩いてスロウを与える植物が育つ。"]],
+    ["R",3,"範囲にダメージ。少しあとに、範囲にいる敵を打ち上げる。範囲の植物は強くなる。"]],
+  keys:{nav:"植物",h:"植物の育て方",
+    sub:"ザイラのダメージの多くは植物が出します。「種を置いてからスキル」が基本の順番です。",
+    cards:[
+      {lv:"準備",sp:1,title:"Wで種を置く",txt:"敵の通り道や、これから戦う場所に先に置いておく。"},
+      {lv:"遠く",sp:0,title:"Qで遠くを撃つ植物",txt:"離れた敵を撃ち続ける。キャンプを狩るときや、逃げる相手の追撃に。"},
+      {lv:"近く",sp:2,title:"Eで近くを叩く植物",txt:"近くの敵を叩いてスロウ。追ってくる相手から逃げるときに置く。"}],
+    alt:"ザイラは体力が少なく、逃げるスキルもありません。植物に前で戦ってもらい、自分は後ろからスキルを当てます。"},
+  combo:{h:"コンボ：種を置いて、Eで止める",sub:"先に種を置いておくと、スキルを撃ったときに植物がまとめて育ちます。",
+    steps:[["Wで種を置く",1],["Eで動きを止める",2,true],["Qを重ねる",0,true],["植物が攻撃",null],["Rで打ち上げ",3]],
+    alt:"Eを外したら無理に追わない。Eが戻るまで下がってから、もう一度狙います。"},
+  phases:[
+    ["序盤（〜6レベル）","植物でキャンプを狩る。ガンクは、相手のレーナーが前に出ていてEを当てやすいところへ。"],
+    ["中盤（6〜11レベル）","ドラゴンなどのオブジェクトは、種を置いてから植物と一緒に削る。"],
+    ["終盤（11レベル〜）","集団戦は後ろから。敵が固まったところにRを撃ち、植物を重ねる。"]],
+  checks:["相手JGは得意？苦手？（下の相性を見る）","最初のジャングルルートを決めた","キャンプでは種を置いてからQかE","ガンクはEを当ててから","前に出すぎない（逃げるスキルがない）","Rは敵が固まったところに"]
+};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>
