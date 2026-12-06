@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カ＝ジックス JG早見帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday: a 5-minute study sheet before ranked
+   IDEA a hunter's field notebook for one predator: what it hunts, how it moves, what to buy
+   PICTURE the isolation rule drawn as two scenes: target alone (big Q) vs target with a friend
+   COLOUR void-violet band, white sheets, magenta accent only for "isolated"; blue/red for win rates
+   TYPE Dela Gothic One titles + Zen Kaku Gothic New text
+   LAYOUT laptop: title+figures left, picture right in the violet band; phone: title, picture, figures */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2f7,#0f0b16);--sheet:light-dark(#ffffff,#1b1524);--ink:light-dark(#1d1626,#ece7f3);--mute:light-dark(#5d5568,#aaa1b8);--line:light-dark(#ddd6e6,#352c44);--band:light-dark(#2a1740,#1f1130);--bandink:#f3edfb;--acc:light-dark(#c0145f,#ff5c9d);--accsoft:light-dark(#fbe3ee,#3a1427);--good:light-dark(#1a58a8,#6eb2ff);--bad:light-dark(#a8241c,#ff7a6b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,28px);margin-bottom:6px}
+h3{font-size:17px;margin:0}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(24px,4vw,52px) max(4vw,16px)}
+.hero{background:var(--band);color:var(--bandink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:center}
+.who{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.who img{width:72px;height:72px;border-radius:14px;border:2px solid #ffffff40}
+.who p{color:#d9cdea;font-size:15px}
+.lead{font-size:17px;color:#e6dcf3;margin:12px 0 20px;max-width:34em}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px}
+.fig1{background:#ffffff12;border:1px solid #ffffff26;border-radius:12px;padding:10px 12px}
+.fig1 b{display:block;font-size:clamp(22px,3vw,28px);font-family:"Dela Gothic One",sans-serif;font-weight:400;white-space:nowrap}
+.fig1 span{font-size:13px;color:#cfc2e2}
+.iso{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scene{background:var(--sheet);color:var(--ink);border-radius:16px;padding:12px;display:grid;gap:8px}
+.scene svg{width:100%;height:auto;display:block}
+.scene h3{font-size:16px}
+.scene p{font-size:14px;color:var(--mute)}
+.scene.on h3{color:var(--acc)}
+.isonote{grid-column:1/-1;font-size:14px;color:#d9cdea}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px);background:var(--sheet);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;min-height:36px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+section .wrap>p.sub{color:var(--mute);margin-bottom:16px;max-width:46em}
+.grid5{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px}
+.sk{display:grid;gap:8px;align-content:start}
+.skh{display:flex;gap:10px;align-items:center}
+.skh img{width:44px;height:44px;border-radius:8px}
+.key{font-family:"Dela Gothic One",sans-serif;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px}
+.cd{font-size:13px;color:var(--mute);white-space:nowrap}
+.sk p{font-size:15px}
+.evo{font-size:14px;background:var(--accsoft);border-radius:8px;padding:6px 9px}
+.evo b{color:var(--acc)}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.stop{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}
+.lv{font-family:"Dela Gothic One",sans-serif;font-size:14px;color:var(--mute)}
+.stop .big{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+.stop .big img{width:40px;height:40px;border-radius:8px}
+.stop p{font-size:14.5px}
+.alt{margin-top:12px;font-size:15px}
+.combo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none;padding:0;margin:0}
+.combo li{display:flex;align-items:center;gap:8px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px}
+.combo li img{width:30px;height:30px;border-radius:6px}
+.combo li.hot{border-color:var(--acc)}
+.combo .ar{border:0;background:none;padding:0;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.track{position:relative;height:22px;background:color-mix(in srgb,var(--line) 55%,transparent);border-radius:6px;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;border-radius:6px}
+.track::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:2px dashed var(--mute)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.phase{display:grid;gap:10px}
+.phase div{border-left:3px solid var(--line);padding-left:12px}
+.phase div b{display:block}
+.bl{display:grid;gap:14px}
+.brow{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.brow:last-child{border-bottom:0;padding-bottom:0}
+.brow>span{font-weight:700;font-size:15px}
+.its{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.it{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.it img{width:34px;height:34px;border-radius:6px}
+.arw{color:var(--mute)}
+.meta{font-size:13px;color:var(--mute);white-space:nowrap}
+.mu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mu ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.mu li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mu li b{font-variant-numeric:tabular-nums}
+.mu li span{font-size:13px;color:var(--mute);white-space:nowrap}
+.mu h3.up,.mu h3.dn{font-size:17px}
+.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.check li{display:flex;gap:10px;align-items:flex-start;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--acc);flex:none}
+footer{font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer p+p{margin-top:6px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.two{grid-template-columns:1fr}.figs{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
+@media (max-width:520px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.route{grid-template-columns:1fr}.mu{grid-template-columns:1fr}.brow{grid-template-columns:1fr;gap:6px}.iso{gap:8px}.scene{padding:10px}.scene p{font-size:13px}}
+@media (prefers-reduced-motion:no-preference){.scene.on .ring{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.45}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <div class="who"><img src="{{I:champ}}" alt=""><p>JG ／ ADアサシン<br>ヴォイドの捕食者</p></div>
+      <h1>カ＝ジックス<br>JG早見帳</h1>
+      <p class="lead">ひとりでいる敵を見つけて、一気に倒すチャンプです。強さの源は「孤立」と「見えないところからの一撃」。試合前の5分で、この2つと進化の順番だけ押さえておきましょう。</p>
+      <div class="figs">
+        <div class="fig1"><b>48.9%</b><span>勝率</span></div>
+        <div class="fig1"><b>5,621</b><span>試合</span></div>
+        <div class="fig1"><b>1.8%</b><span>ピック率</span></div>
+        <div class="fig1"><b>1.4%</b><span>BAN率</span></div>
+      </div>
+    </div>
+    <div class="iso" aria-label="孤立の判定">
+      <div class="scene on">
+        <svg viewBox="0 0 240 170" role="img" aria-label="敵が1人だけのとき">
+          <circle class="ring" cx="160" cy="85" r="62" fill="var(--accsoft)" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <circle cx="160" cy="85" r="15" fill="var(--bad)"/><circle cx="160" cy="80" r="5" fill="#fff" opacity=".85"/>
+          <path d="M66 85 L136 85" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/><path d="M128 76 L142 85 L128 94" fill="none" stroke="var(--acc)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <clipPath id="kc1"><circle cx="40" cy="85" r="24"/></clipPath>
+          <image href="{{I:champ}}" x="16" y="61" width="48" height="48" clip-path="url(#kc1)"/><circle cx="40" cy="85" r="24" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        </svg>
+        <h3>孤立：Qが大ダメージ</h3>
+        <p>敵の近くに、その敵の味方がいない。頭上に印が出たら狙いどき。</p>
+      </div>
+      <div class="scene">
+        <svg viewBox="0 0 240 170" role="img" aria-label="敵の近くに味方がいるとき">
+          <circle cx="160" cy="85" r="62" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <circle cx="160" cy="85" r="15" fill="var(--bad)"/><circle cx="160" cy="80" r="5" fill="#fff" opacity=".85"/>
+          <circle cx="196" cy="48" r="12" fill="var(--bad)" opacity=".75"/><circle cx="196" cy="44" r="4" fill="#fff" opacity=".8"/>
+          <path d="M66 85 L136 85" stroke="var(--mute)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+          <clipPath id="kc2"><circle cx="40" cy="85" r="24"/></clipPath>
+          <image href="{{I:champ}}" x="16" y="61" width="48" height="48" clip-path="url(#kc2)" opacity=".75"/><circle cx="40" cy="85" r="24" fill="none" stroke="var(--mute)" stroke-width="2"/>
+        </svg>
+        <h3>味方が近い：ふつう</h3>
+        <p>範囲内に敵の味方が1人でもいると、Qは通常のダメージ。ミニオンも「味方」に数える。</p>
+      </div>
+      <p class="isonote">ジャングルでも同じで、スカトルや1体だけのキャンプ、キャンプの最後の1体は「孤立」扱い。小さいモンスターから倒すとQが早く効きます。</p>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="ページ内の移動">
+  <a href="#skills">スキル</a><a href="#evolve">進化</a><a href="#combo">コンボ</a><a href="#flow">試合の流れ</a><a href="#build">ビルド</a><a href="#matchup">相性</a><a href="#check">試合前チェック</a>
+</nav>
+
+<main>
+<section class="band" id="skills"><div class="wrap">
+  <h2>スキル：主役はQ</h2>
+  <p class="sub">Qで削り、Wで回復と追撃、Eで飛び込む・逃げる、Rで消える。CDはスキルヘイスト0・ランク1→最大の値です。</p>
+  <div class="grid5">
+    <div class="card sk"><div class="skh"><img src="{{I:P}}" alt=""><div><h3><span class="key">P</span>見えざる脅威</h3></div></div><p>敵の視界から消えると次の通常攻撃が強化され、追加魔法ダメージとスロウ。茂みやRのあとに1発目を当てる。</p></div>
+    <div class="card sk"><div class="skh"><img src="{{I:Q}}" alt=""><div><h3><span class="key">Q</span>甘美なる恐怖</h3><span class="cd">CD 4秒</span></div></div><p>近くの1体を斬る。孤立した相手には大ダメージ。一番最初に最大まで上げる。</p><p class="evo"><b>進化</b>　Qと通常攻撃の射程が伸び、孤立した相手に当てるとCDが一部戻る</p></div>
+    <div class="card sk"><div class="skh"><img src="{{I:W}}" alt=""><div><h3><span class="key">W</span>ヴォイドの刺棘</h3><span class="cd">CD 9秒</span></div></div><p>棘を飛ばしてダメージ。自分が爆発の範囲にいれば体力回復。ジャングルで回復しながら狩れる。</p><p class="evo"><b>進化</b>　3本を扇状に撃ち、当たった相手にスロウと2秒間の可視化</p></div>
+    <div class="card sk"><div class="skh"><img src="{{I:E}}" alt=""><div><h3><span class="key">E</span>リープ</h3><span class="cd">CD 20→12秒</span></div></div><p>指定地点へジャンプしてダメージ。仕掛けにも逃げにも使うので、使いどころを1回だけ考える。</p><p class="evo"><b>進化</b>　飛距離が伸び、キルかアシストでCDがすぐ戻る</p></div>
+    <div class="card sk"><div class="skh"><img src="{{I:R}}" alt=""><div><h3><span class="key">R</span>捕食の本能</h3><span class="cd">CD 100→70秒</span></div></div><p>透明になって移動速度アップ。パッシブも復活する。少しの間にもう1回使える。上げるたびにスキルを1つ進化。</p><p class="evo"><b>進化</b>　透明の時間が伸び、再発動が2回に増える</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="evolve" style="padding-top:0"><div class="wrap">
+  <h2>進化：迷ったら Q → E → R</h2>
+  <p class="sub">Rを上げるレベル（6・11・16）で1つずつ進化します。進化は一度選ぶと戻せません。</p>
+  <div class="route">
+    <div class="stop"><span class="lv">レベル6</span><div class="big"><img src="{{I:Q}}" alt="">Q</div><p>孤立した相手へのダメージが一番伸びる。射程が伸びて、ジャングルも速くなる。</p></div>
+    <div class="stop"><span class="lv">レベル11</span><div class="big"><img src="{{I:E}}" alt="">E</div><p>1人倒すとジャンプがすぐ戻り、次の相手に飛べる。逃げ道にもなる。</p></div>
+    <div class="stop"><span class="lv">レベル16</span><div class="big"><img src="{{I:R}}" alt="">R</div><p>透明の時間と回数が増えて、集団戦で後ろのADCやメイジに届きやすくなる。</p></div>
+  </div>
+  <p class="alt">レーンの敵がひとりで歩かず、孤立した相手が少ない試合だけは、6で <b>W</b>（スロウと可視化）もあり。逃げるのが得意な相手に有効です。</p>
+</div></section>
+
+<section class="band" id="combo" style="padding-top:0"><div class="wrap">
+  <h2>コンボ：見えないところから入る</h2>
+  <p class="sub">相手の視界の外（茂み・ワードのない場所）から始めると、1発目からパッシブが乗ります。</p>
+  <ol class="combo">
+    <li>茂みで待つ</li><li class="ar" aria-hidden="true">›</li>
+    <li><img src="{{I:E}}" alt="">E で飛び込む</li><li class="ar" aria-hidden="true">›</li>
+    <li class="hot"><img src="{{I:P}}" alt="">通常攻撃（パッシブ）</li><li class="ar" aria-hidden="true">›</li>
+    <li class="hot"><img src="{{I:Q}}" alt="">Q</li><li class="ar" aria-hidden="true">›</li>
+    <li><img src="{{I:W}}" alt="">W</li><li class="ar" aria-hidden="true">›</li>
+    <li><img src="{{I:R}}" alt="">R で消える</li><li class="ar" aria-hidden="true">›</li>
+    <li class="hot"><img src="{{I:P}}" alt="">通常攻撃（パッシブ再び）</li><li class="ar" aria-hidden="true">›</li>
+    <li class="hot"><img src="{{I:Q}}" alt="">Q でとどめ</li>
+  </ol>
+  <p class="alt">集団戦では最初に入らない。敵のスキルが味方に使われたあと、後ろで孤立したADC・メイジを狙う。届かないときは R の透明で近づく。</p>
+</div></section>
+
+<section class="band" id="flow" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>長い試合ほど勝てる</h2>
+    <p class="sub">試合時間ごとの勝率です。25分未満は負け越し、35分を過ぎると勝ち越します。序盤に無理をしないのが大事。</p>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="phase">
+    <div><b>序盤（〜6レベル）</b>ジャングルを全部回り、レベル3で体力が減ったレーンへ1回ガンク。相手JGとの1対1は避ける。</div>
+    <div><b>中盤（6〜11レベル）</b>Q進化のあと、サイドで孤立している相手を狩る。ドラゴン前は先に視界を取って茂みに入る。</div>
+    <div><b>終盤（11レベル〜）</b>E進化で連続キルを狙える。集団戦は横か後ろから、最後に入る。</div>
+  </div>
+</div></section>
+
+<section class="band" id="build" style="padding-top:0"><div class="wrap">
+  <h2>ビルド</h2>
+  <p class="sub">よく使われる組み合わせと、その勝率です（％は勝率）。</p>
+  <div class="card bl">
+    <div class="brow"><span>スペル</span><div class="its"><span class="it"><img src="{{I:flash}}" alt="">フラッシュ</span><span class="it"><img src="{{I:smite}}" alt="">スマイト</span><span class="meta">96%の試合で使用</span></div></div>
+    <div class="brow"><span>スタート</span><div class="its"><span class="it"><img src="{{I:i1102}}" alt="">ガストウォーカーの幼体</span><span class="it"><img src="{{I:i2003}}" alt="">体力ポーション</span><span class="it"><img src="{{I:i3340}}" alt="">ステルス ワード</span><span class="meta">196試合・50.0%</span></div></div>
+    <div class="brow"><span>最初の3レベル</span><div class="its"><span class="it"><img src="{{I:Q}}" alt="">Q</span><span class="arw">›</span><span class="it"><img src="{{I:W}}" alt="">W</span><span class="arw">›</span><span class="it"><img src="{{I:E}}" alt="">E</span><span class="meta">659試合・48.3%</span></div></div>
+    <div class="brow"><span>最大の上げ順</span><div class="its"><span class="it"><img src="{{I:Q}}" alt="">Q</span><span class="arw">›</span><span class="it"><img src="{{I:W}}" alt="">W</span><span class="arw">›</span><span class="it"><img src="{{I:E}}" alt="">E</span><span class="meta">672試合・48.7%</span></div></div>
+    <div class="brow"><span>コアアイテム</span><div class="its"><span class="it"><img src="{{I:i3179}}" alt="">アンブラル グレイブ</span><span class="arw">›</span><span class="it"><img src="{{I:i6699}}" alt="">ボルテイク サイクロソード</span><span class="arw">›</span><span class="it"><img src="{{I:i3814}}" alt="">ナイト エッジ</span><span class="meta">122試合・56.6%</span></div></div>
+    <div class="brow"><span>3つ目の別案</span><div class="its"><span class="it"><img src="{{I:i2520}}" alt="">バスティオンブレイカー</span><span class="meta">99試合・52.5%</span><span class="it"><img src="{{I:i6694}}" alt="">セリルダの怨恨</span><span class="meta">完成1,313試合・56.8%</span></div></div>
+    <div class="brow"><span>靴</span><div class="its"><span class="it"><img src="{{I:i3158}}" alt="">アイオニア ブーツ</span><span class="meta">49.7%</span><span class="it"><img src="{{I:i3111}}" alt="">マーキュリー ブーツ</span><span class="meta">54.9%・CCが多い相手に</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="matchup" style="padding-top:0"><div class="wrap">
+  <h2>相手のJGとの相性</h2>
+  <p class="sub">30試合以上ある組み合わせだけ。苦手な相手とは1対1を避け、反対側のジャングルやレーンを回ります。</p>
+  <div class="mu card">
+    <div><h3 class="up">得意</h3><ul id="best"></ul></div>
+    <div><h3 class="dn">苦手</h3><ul id="worst"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="check" style="padding-top:0"><div class="wrap">
+  <h2>試合前チェック</h2>
+  <p class="sub">ロード画面で上から確認。チェックはこのブラウザにだけ残ります。</p>
+  <ul class="check" id="checks"></ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>勝率などの数字は BPノート の集計（JP・KR エメラルド以上のソロランク、パッチ16.23、2026年12月6日時点、JGで5,621試合）です。スキルの名前・CDは Riot の Data Dragon（16.23.1）から。試合数の少ない数字は参考程度に見てください。</p>
+  <p>このページは Riot Games の承認を受けたものではなく、Riot Games やその関係者の見解・意見を反映するものではありません。League of Legends は Riot Games, Inc. の商標です。</p>
+</div></footer>
+
+<script>
+{
+const time=[["25分未満",1964,921],["25〜30分",1730,864],["30〜35分",1289,637],["35分以上",638,326]];
+const best=[["ロック",37,64.9],["タリヤ",188,60.1],["ノクターン",80,58.8],["グレイブス",177,56.5],["シヴァーナ",41,58.5]];
+const worst=[["ザーヘン",33,36.4],["ウーコン",160,41.3],["ワーウィック",43,39.5],["ナフィーリ",233,43.3],["リリア",144,43.8]];
+const checks=["相手JGは得意？苦手？（下の相性を見る）","レベル3でガンクに行くレーンを1つ決めた","6レベルの進化は Q（迷ったら）","苦手な相手なら、序盤は反対側のジャングルを回る","茂み・視界の外から入ってパッシブを乗せる","集団戦は最後に入って、孤立した後衛を狙う"];
+const bars=document.getElementById("bars");
+bars.innerHTML=time.map(([l,g,w])=>{const p=w/g*100,d=p-50,cls=d>=0?"up":"dn",left=d>=0?50:50+d*8,width=Math.abs(d)*8;return `<div class="bar"><span>${l}</span><span class="track" title="${g}試合"><i style="left:${left}%;width:${width}%;background:var(--${d>=0?"good":"bad"})"></i></span><b class="${cls}">${p.toFixed(1)}%</b></div>`;}).join("")+`<p class="meta" style="white-space:normal">点線が50%。棒は50%からの差を8倍に広げて描いています。</p>`;
+const li=([n,g,w],c)=>`<li><span style="color:var(--ink);font-size:15px">${n}</span><b class="${c}">${w.toFixed(1)}%</b><span>${g}試合</span></li>`;
+document.getElementById("best").innerHTML=best.map(x=>li(x,"up")).join("");
+document.getElementById("worst").innerHTML=worst.map(x=>li(x,"dn")).join("");
+let saved={};try{saved=JSON.parse(localStorage.getItem("kz-check")||"{}")}catch(e){}
+const ul=document.getElementById("checks");
+ul.innerHTML=checks.map((t,i)=>`<li><input type="checkbox" id="c${i}"${saved[i]?" checked":""}><label for="c${i}">${t}</label></li>`).join("")+`<li style="justify-content:flex-end;border:0;background:none;padding:0"><button type="button" id="reset" style="font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer">チェックを外す</button></li>`;
+ul.addEventListener("change",e=>{if(!e.target.id)return;saved[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem("kz-check",JSON.stringify(saved))}catch(x){}});
+document.getElementById("reset").addEventListener("click",()=>{saved={};ul.querySelectorAll("input").forEach(x=>x.checked=false);try{localStorage.removeItem("kz-check")}catch(x){}});
+}
+</script>
+</body>
+</html>
