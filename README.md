@@ -109,6 +109,7 @@ flowchart LR
 ```
 .
 ├── index.html                    # サイト本体（GitHub Pages で配信）
+├── guides/khazix.html            # チャンプ別の解説ページ（数字は data/ から読み込む）
 ├── collector/collect.py          # 試合データの収集・集計
 ├── .github/workflows/collect.yml # 毎日の自動実行の設定
 ├── data/
