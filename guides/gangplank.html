@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ガングプランク TOP早見帳｜BPノート</title>
+<meta name="description" content="ガングプランク（TOP）を5分で確認できる解説。樽の置き方、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"41",id:"Gangplank",slug:"gangplank",pos:"TOP",name:"ガングプランク",role:"ファイター",title:"大海原の大災厄",
+  lead:"樽を置いて爆発させ、離れたところからまとめてダメージを与えるチャンプです。Qでミニオンを倒すとゴールドが増え、試合が長いほど強くなります。樽の並べ方と、Wで行動妨害を解除できることを覚えましょう。",
+  wins:[
+    ["樽をつなげて爆発","樽は攻撃すると爆発し、近くの樽にも連鎖する。並べた樽で敵を巻き込む。"],
+    ["Qで稼ぐ","Qでミニオンを倒すと追加のゴールド。安全にファームして、装備を早くそろえる。"],
+    ["Rでほかのレーンを助ける","Rはマップのどこにでも撃てる。ほかのレーンの戦いにも参加できる。"]],
+  skillsH:"スキル：樽（E）とQ",
+  skillsSub:"Eで樽を置き、Qか通常攻撃で樽を撃って爆発させます。",
+  skills:[
+    ["P",null,"数秒ごとに、近接の通常攻撃で敵に火を付けて追加ダメージ。"],
+    ["Q",0,"相手を撃つ。倒すとゴールドを多くもらえる。離れた樽を撃つのにも使う。"],
+    ["W",1,"オレンジを食べて、受けている行動妨害を解除し、体力を回復。スタンなどを受けたらすぐ使う。"],
+    ["E",2,"樽を置く（いくつか貯めておける）。樽を攻撃すると爆発し、範囲の敵に同じダメージとスロウ。"],
+    ["R",3,"指定した場所に砲撃して、ダメージとスロウ。"]],
+  keys:{nav:"樽",h:"樽の使い方",
+    sub:"樽は攻撃すると爆発し、近くの樽にも連鎖します。",
+    cards:[
+      {lv:"置く",sp:2,title:"樽を置く",txt:"敵の近くや通り道に置く。置いてから少し時間がたつと、1回の攻撃で爆発させられる。"},
+      {lv:"つなぐ",sp:2,title:"樽を並べる",txt:"樽どうしが近いと連鎖して爆発する。遠くの敵まで届くように並べる。"},
+      {lv:"撃つ",sp:0,title:"Qで撃つ",txt:"離れた樽はQで撃つ。爆発の範囲にいる敵にダメージとスロウ。"}],
+    alt:"樽はミニオンの群れにも使えます。まとめて倒して、レーンを早く押せます。"},
+  combo:{h:"コンボ：樽 → 樽 → Q",sub:"1つ目の樽の近くに2つ目を置いて、1つ目をQで撃つと連鎖します。",
+    steps:[["樽を置く",2],["敵の近くに2つ目の樽",2],["Qで1つ目を撃つ",0,true],["連鎖して爆発",null,true],["逃げる敵にR",3]],
+    alt:"樽を置く場所が読まれると避けられます。茂みの近くや、敵が逃げる方向に置きましょう。"},
+  phases:[
+    ["序盤（〜6レベル）","無理に戦わず、Qでミニオンを倒してゴールドをためる。"],
+    ["中盤（6〜11レベル）","Rでほかのレーンの戦いを助ける。サイドではミニオンを樽で押す。"],
+    ["終盤（11レベル〜）","集団戦は後ろから樽で範囲ダメージ。前に出すぎない。"]],
+  checks:["相手TOPは得意？苦手？（下の相性を見る）","ミニオンはQで倒す（ゴールドが増える）","行動妨害を受けたらすぐW","樽は連鎖する距離で並べる","ほかのレーンの戦いにRを撃つ","1対1で無理をしない"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

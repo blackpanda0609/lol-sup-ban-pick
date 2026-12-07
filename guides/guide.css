@@ -123,6 +123,8 @@ section{padding:22px 0 6px}
 .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
 .btn{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
 /* ほかのチャンプのガイドへ */
+.others-g{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:center;padding:6px 0}
+.others-l{font-family:var(--display);font-size:13px;color:var(--muted)}
 .others{display:flex;flex-wrap:wrap;gap:8px}
 .others a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg)}
 .others a:hover,.others a:focus-visible{border-color:var(--accent);outline:none}

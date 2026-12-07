@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スウェイン BOT早見帳｜BPノート</title>
+<meta name="description" content="スウェイン（BOT）を5分で確認できる解説。Eの引き寄せとRの粘り方、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"50",id:"Swain",slug:"swain",pos:"BOTTOM",name:"スウェイン",role:"メイジ",title:"ノクサス帝国元帥",
+  lead:"ADCの代わりにBOTで使われるメイジです。Eで敵を捕まえて引き寄せ、Rで体力を吸いながら粘ります。サポートと一緒に、Eを当ててから戦い始めるのが勝ち方です。",
+  wins:[
+    ["Eで捕まえる","波を飛ばし、戻ってくるときに当たった敵を動けなくする。そのまま引き寄せられる。"],
+    ["Rで吸い続ける","敵チャンピオンから体力を吸っている間、変身が続く。"],
+    ["Wで視界","遠くに眼を開いて視界を取る。当たった敵は姿が見える。"]],
+  skillsH:"スキル：Eで捕まえる",
+  skillsSub:"Eで捕まえて引き寄せ、近くでQを当て、Rで吸いながら戦います。",
+  skills:[
+    ["P",null,"カラスが「魂のかけら」を集めて、体力を回復し、最大体力をずっと上げていく。"],
+    ["Q",0,"稲妻を何本も放つ。当たった本数が多いほど痛いので、近くで撃つ。"],
+    ["W",1,"遠くに眼を開いて視界を取り、ダメージとスロウ。当たった敵チャンピオンは姿が見え、かけらも手に入る。"],
+    ["E",2,"波を前に飛ばして呼び戻す。戻りで当たった敵を動けなくし、引き寄せることもできる。"],
+    ["R",3,"変身して周りの敵から体力を吸う。そのあと炎の爆発でダメージとスロウ。"]],
+  keys:{nav:"捕まえ方",h:"Eで捕まえて、Rで粘る",
+    sub:"スウェインは、捕まえてから近くで戦うチャンプです。",
+    cards:[
+      {lv:"捕まえる",sp:2,title:"Eは戻りで当てる",txt:"行きではなく戻りで動けなくする。敵の向こう側に投げると当てやすい。"},
+      {lv:"削る",sp:0,title:"Qは近くで",txt:"近くで撃つほど多く当たって痛い。"},
+      {lv:"粘る",sp:3,title:"Rで吸う",txt:"敵の近くにいるほど体力を吸い続けられる。集団戦の中心で使う。"}],
+    alt:"BOTのスウェインは、ADCより射程が短めです。サポートと一緒に、Eを当ててから戦い始めます。"},
+  combo:{h:"コンボ：E → 引き寄せ → Q → R",sub:"捕まえて、近くに寄せてから戦います。",
+    steps:[["Eを投げる",2],["戻りで動けなくする",2,true],["引き寄せる",2],["Qを近くで",0],["Rで吸い続ける",3,true]],
+    alt:"Wで遠くの敵の姿を見つけてから、Eで捕まえる流れもあります。"},
+  phases:[
+    ["序盤（〜6レベル）","サポートと一緒に、Eを当てたら戦う。外したら下がる。"],
+    ["中盤（6〜11レベル）","Rがあると集団戦に強い。ドラゴンの前で戦いを始める。"],
+    ["終盤（11レベル〜）","集団戦は前に出て、Rで吸いながら粘る。"]],
+  checks:["相手BOTは得意？苦手？（下の相性を見る）","Eは戻りで当てる","Qは近くで撃つ","Rは敵の中心で","Wで視界を取る","サポートと仕掛けるタイミングを合わせる"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

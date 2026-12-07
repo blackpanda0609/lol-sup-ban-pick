@@ -160,8 +160,7 @@ ul.list li{display:grid;gap:2px}
 .tag{font-size:11px;font-weight:700;letter-spacing:.06em;padding:1px 7px;border-radius:999px;border:1px solid currentColor;line-height:1.6}
 .diff-1{color:var(--fg)}.diff-2{color:var(--muted)}.diff-3{color:var(--muted)}
 .tag.diff-1,.tag.diff-2,.tag.diff-3{border-style:dashed}
-.easy-opt{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin:0 0 8px;cursor:pointer;width:fit-content}
-.easy-opt input{width:auto;margin:0;padding:0;flex:none;accent-color:var(--good)}
+.easy-opt{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0 0 8px}
 .t-engage{color:var(--engage)}.t-catch{color:var(--catch)}.t-tank{color:var(--tank)}.t-ench{color:var(--ench)}.t-mage{color:var(--mage)}.t-fighter{color:var(--fighter)}.t-assassin{color:var(--assassin)}.t-marks{color:var(--marks)}
 /* タグは色で主張させない：分類や型はグレーの枠だけ。色は「選択中・押せるもの（緑）」「勝率（青・赤）」に絞る */
 .tag[class*="t-"]{color:var(--muted);border-color:var(--line)}
@@ -491,6 +490,7 @@ td.extra .chips{flex-wrap:nowrap}
 <p class="note" data-en="The source code and the aggregation methods are public on &lt;a href=&quot;https://github.com/blackpanda0609/lol-sup-ban-pick&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;.&lt;br&gt;BP Note isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.">ソースコードと集計方法は <a href="https://github.com/blackpanda0609/lol-sup-ban-pick" target="_blank" rel="noopener">GitHub</a> で公開しています。<br>BPノートはRiot Gamesの承認を受けたものではなく、Riot Gamesやその関係者の見解・意見を反映するものではありません。League of LegendsおよびRiot GamesはRiot Games, Inc.の商標または登録商標です。League of Legends &copy; Riot Games, Inc.</p>
 </div>
 
+<script src="guides/list.js"></script>
 <script>
 // ===== 言語（日本語・英語）=====
 // ?lang=en / ?lang=ja ＞ 前回選んだ言語 ＞ ブラウザの言語。切り替えたらページを読み込み直す
@@ -689,7 +689,8 @@ const APC=new Set(["ziggs","swain","hwei","karthus"]);
 const DATA_BASES=["data/","https://raw.githubusercontent.com/blackpanda0609/lol-sup-ban-pick/main/data/"];
 const POSLABEL={TOP:"TOP",JUNGLE:"JG",MIDDLE:"MID",BOTTOM:"BOT",UTILITY:"SUP"};
 // 手書きの解説ページ（"ロール:チャンプのkey" → ページ）
-const GUIDES={"JUNGLE:121":"guides/khazix.html","JUNGLE:421":"guides/reksai.html","JUNGLE:876":"guides/lillia.html","JUNGLE:143":"guides/zyra.html","JUNGLE:60":"guides/elise.html","JUNGLE:113":"guides/sejuani.html"};
+// チャンプ別ガイド（一覧は guides/list.js。読み込めなければボタンを出さないだけ）
+const GUIDES={};(window.GUIDE_LIST||[]).forEach(g=>{GUIDES[`${g.pos}:${g.key}`]=`guides/${g.slug}.html`;});
 const LANES=[["top","TOP","TOP"],["jungle","JUNGLE","JG"],["mid","MIDDLE","MID"],["adc","BOTTOM","BOT"],["sup","UTILITY","SUP"]];
 let DD="16.20.1",CH={},BYKEY={},ST=null,MIN=10;
 const $=id=>document.getElementById(id);
@@ -1512,7 +1513,7 @@ function buildLane(id,pos,label){
           <div class="ngroup"><span>${J("ダメージ","Damage")}</span>${DMG_NEEDS.map(n=>`<button type="button" class="tg" data-n="${n}" aria-pressed="false">${LANE_NEEDS[n]}</button>`).join("")}</div>
           <div class="ngroup"><span>${J("役割","Roles")}</span>${Object.keys(LANE_NEEDS).filter(n=>!DMG_NEEDS.includes(n)).map(n=>`<button type="button" class="tg" data-n="${n}" aria-pressed="false">${LANE_NEEDS[n]}</button>`).join("")}</div>
         </div>
-      </div><label class="easy-opt"><input type="checkbox" class="easy-on"${EASY?" checked":""}>${J("操作が簡単なチャンプを優先する","Prefer easy-to-play champions")}</label><div class="s2"></div></details>`)}
+      </div><div class="easy-opt"><span class="flabel">${J("操作が簡単なチャンプを優先","Prefer easy-to-play champions")}</span><div class="lang easy-sw" role="group" aria-label="${J("操作が簡単なチャンプを優先","Prefer easy-to-play champions")}"><button type="button" data-easy="1" aria-pressed="${EASY}">${J("オン","On")}</button><button type="button" data-easy="0" aria-pressed="${!EASY}">${J("オフ","Off")}</button></div></div><div class="s2"></div></details>`)}
     ${step(3,J("ルーンとサモナースペル","Runes & summoner spells"),J("ピックが決まったら設定する","Set these once your pick is locked"),`<div class="s3"></div>`)}
     ${step(4,J("試合の勝ち筋","Game plan"),J("決まった構成で、どこで差をつけて、どう勝つか","With these comps, where to get ahead and how to win"),`<div class="s5"></div>`)}
     ${step(5,J("ゲーム開始後","After the game starts"),J("BPには使わない情報なので、必要なときだけ開く","Not needed for the draft; open when you need it"),`<details class="later"><summary>${J("スタートアイテム・スキルの上げ方・アイテムの順番を見る","Show starting items, skill order and item order")}</summary><div class="s4"></div></details>`)}
@@ -1539,9 +1540,10 @@ function buildLane(id,pos,label){
   const mirror=root.querySelector(".me-mirror"),compEl=root.querySelector(".comp"),enemyNote=root.querySelector(".enemy-note"),guideEl=root.querySelector(".guide-link"),needsNote=root.querySelector(".needs-note"),bansEl=root.querySelector(".bans");
   root.querySelector(".link-on").addEventListener("change",e=>setLink(e.target.checked));
   // 「操作が簡単なチャンプを優先」は全ロール共通
-  root.querySelector(".easy-on").addEventListener("change",e=>{
-    EASY=e.target.checked;try{localStorage.setItem("bp-easy",EASY?"1":"0");}catch(x){}
-    document.querySelectorAll(".easy-on").forEach(x=>{x.checked=EASY;});
+  root.querySelector(".easy-sw").addEventListener("click",e=>{
+    const b=e.target.closest("[data-easy]");if(!b)return;
+    EASY=b.dataset.easy==="1";try{localStorage.setItem("bp-easy",EASY?"1":"0");}catch(x){}
+    document.querySelectorAll(".easy-sw [data-easy]").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.easy==="1")===EASY));
     Object.values(lanePanels).forEach(p=>p.draw());
   });
   root.querySelector(".draft-reset").addEventListener("click",()=>{ROLES.forEach(r=>{delete DRAFT.ally[r];delete DRAFT.enemy[r];});for(const k in ENEMY_FIX)delete ENEMY_FIX[k];DRAFT.bans=[];Object.values(lanePanels).forEach(p=>{p.resetNeeds&&p.resetNeeds();p.setPick&&p.setPick("");});redrawAll();});

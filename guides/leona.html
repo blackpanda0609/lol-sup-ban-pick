@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レオナ SUP早見帳｜BPノート</title>
+<meta name="description" content="レオナ（SUP）を5分で確認できる解説。E→Qの仕掛け方、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"89",id:"Leona",slug:"leona",pos:"UTILITY",name:"レオナ",role:"タンク",title:"暁光の戦士",
+  lead:"Eで飛び込み、Qでスタンさせる仕掛け役のサポートです。止める手段が多く、敵を長く動けなくできます。「E→Q」と、Wで耐えることを覚えましょう。",
+  wins:[
+    ["E→Qで飛び込む","Eで敵の近くまで移動して、Qの通常攻撃でスタン。"],
+    ["Wで耐える","防御が上がり、受けるダメージを減らす。終わるときに周りへダメージ。"],
+    ["Rで集団戦","中心の敵はスタン、外側の敵はスロウ。"]],
+  skillsH:"スキル：E→Qで仕掛ける",
+  skillsSub:"Eで近づき、Qでスタン、Wで耐え、Rで集団戦を止めます。",
+  skills:[
+    ["P",null,"攻撃スキルが当たった敵に印。印の敵を味方が攻撃すると、追加ダメージ。"],
+    ["Q",0,"次の通常攻撃で、追加ダメージとスタン。"],
+    ["W",1,"防御が上がり、受けるダメージを減らす。終わるときに近くの敵へダメージ。"],
+    ["E",2,"直線上に剣を放つ。最後に当たった敵チャンピオンを少し止めて、その近くまで移動する。"],
+    ["R",3,"指定した場所に光を落とす。中心の敵はスタン、外側の敵はスロウ。"]],
+  keys:{nav:"仕掛け",h:"E→Qで仕掛ける",
+    sub:"レオナは、飛び込んでから止める流れが基本です。",
+    cards:[
+      {lv:"入る",sp:2,title:"Eで近づく",txt:"敵チャンピオンに当たると、その近くまで移動する。"},
+      {lv:"止める",sp:0,title:"Qでスタン",txt:"着いたらすぐQの通常攻撃でスタン。"},
+      {lv:"耐える",sp:1,title:"Wで耐える",txt:"飛び込む前か、着いた直後にW。"}],
+    alt:"飛び込むときは、ADCが付いて来られる距離か確認しましょう。レオナだけ入っても倒せません。"},
+  combo:{h:"コンボ：W → E → Q → R",sub:"耐える準備をしてから飛び込みます。",
+    steps:[["Wで耐える準備",1],["Eで飛び込む",2,true],["Qでスタン",0,true],["通常攻撃",null],["Rでもう一度止める",3]],
+    alt:"先にRで遠くの敵をスタンさせて、Eで飛び込む使い方もあります。"},
+  phases:[
+    ["序盤（〜6レベル）","E→Qが使えるようになったら、ADCと合わせて飛び込む。"],
+    ["中盤（6〜11レベル）","ジャングラーと一緒に、ほかのレーンでE→Q。"],
+    ["終盤（11レベル〜）","集団戦の始め役。Rで敵の後衛を止める。"]],
+  checks:["相手SUPは得意？苦手？（下の相性を見る）","飛び込む前にWを準備","E→Qを素早く","ADCが付いて来られるか見る","Rで後衛を止める","1人で入りすぎない"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

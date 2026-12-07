@@ -136,6 +136,8 @@ section{padding:22px 0 6px}
 .check li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
 .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
 .btn{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.others-g{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:center;padding:6px 0}
+.others-l{font-family:var(--display);font-size:13px;color:var(--muted)}
 .others{display:flex;flex-wrap:wrap;gap:8px}
 .others a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--fg)}
 .others a:hover,.others a:focus-visible{border-color:var(--accent);outline:none}
@@ -260,7 +262,7 @@ footer p+p{margin-top:6px}
 
   <section id="others">
     <h2>ほかのガイド</h2>
-    <div class="others"><a href="khazix.html" aria-current="page"><img class="dd" data-img="champion/Khazix.png" alt="">カ＝ジックス</a><a href="reksai.html"><img class="dd" data-img="champion/RekSai.png" alt="">レク＝サイ</a><a href="lillia.html"><img class="dd" data-img="champion/Lillia.png" alt="">リリア</a><a href="zyra.html"><img class="dd" data-img="champion/Zyra.png" alt="">ザイラ</a><a href="elise.html"><img class="dd" data-img="champion/Elise.png" alt="">エリス</a><a href="sejuani.html"><img class="dd" data-img="champion/Sejuani.png" alt="">セジュアニ</a></div>
+    <div id="others-list"></div>
   </section>
 
   <footer>
@@ -269,8 +271,10 @@ footer p+p{margin-top:6px}
   </footer>
 </div>
 
+<script src="list.js"></script>
 <script>
 {
+if(window.guideOthersHTML)document.getElementById("others-list").innerHTML=window.guideOthersHTML("khazix");
 const KEY="121",ID="Khazix",POS="JUNGLE";
 const DATA_BASES=["../data/","https://raw.githubusercontent.com/blackpanda0609/lol-sup-ban-pick/main/data/"];
 const DDC="https://ddragon.leagueoflegends.com/cdn";

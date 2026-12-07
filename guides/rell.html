@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レル SUP早見帳｜BPノート</title>
+<meta name="description" content="レル（SUP）を5分で確認できる解説。降りて打ち上げ、Rで引き寄せる仕掛け方、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"526",id:"Rell",slug:"rell",pos:"UTILITY",name:"レル",role:"タンク",title:"鋼鉄の乙女",
+  lead:"馬から降りながら敵を打ち上げ（W）、Rで周りの敵を引き寄せる仕掛け役のサポートです。「Wで降りて打ち上げ」と「Rでまとめる」の2つを覚えましょう。",
+  wins:[
+    ["Wで打ち上げ","馬から降りて突撃し、敵を打ち上げて大きなシールド。"],
+    ["Rで引き寄せ","周りの敵を、自分の方へ引き寄せ続ける。"],
+    ["Eで足を速く","自分と味方1人の足を速くして、一緒に仕掛ける。"]],
+  skillsH:"スキル：降りて、止めて、まとめる",
+  skillsSub:"Eで味方と近づき、Wで降りて打ち上げ、Rで敵をまとめます。",
+  skills:[
+    ["P",null,"通常攻撃やスキルで追加ダメージ。相手の物理防御と魔法防御を奪う。"],
+    ["Q",0,"直線上の敵にダメージ。シールドを壊す。"],
+    ["W",1,"馬に乗っているとき：降りて突撃し、敵を打ち上げて大きなシールド。降りている間は硬いが、足は遅い。",["降りているとき","馬に乗り直して一瞬速くなり、次の通常攻撃で打ち上げ。"]],
+    ["E",2,"自分と味方1人の足がだんだん速くなる。敵かお互いの方へ動くともっと速い。次の通常攻撃で爆発。"],
+    ["R",3,"周りの敵を自分の方へ引き寄せ、少しの間引き寄せ続けながらダメージ。"]],
+  keys:{nav:"仕掛け",h:"降りて打ち上げ、まとめて引き寄せ",
+    sub:"レルは、敵の中に入ってまとめるのが仕事です。",
+    cards:[
+      {lv:"近づく",sp:2,title:"Eで速く",txt:"味方と一緒に足を速くして近づく。"},
+      {lv:"打ち上げ",sp:1,title:"Wで降りる",txt:"敵の上に降りて打ち上げ。降りると足が遅くなる。"},
+      {lv:"まとめる",sp:3,title:"Rで引き寄せ",txt:"敵の中に入ってR。味方の範囲攻撃に合わせる。"}],
+    alt:"降りている間は足が遅いので、逃げるときは先にWで乗り直します。"},
+  combo:{h:"コンボ：E → W → R → Q",sub:"味方と一緒に近づいて、降りて、まとめます。",
+    steps:[["Eで味方と速く",2],["Wで降りて打ち上げ",1,true],["Rで引き寄せ",3,true],["Qでシールドを壊す",0]],
+    alt:"Rは味方の範囲攻撃（アニーのRなど）と合わせると、まとめて倒せます。"},
+  phases:[
+    ["序盤（〜6レベル）","Wの打ち上げが使えるようになったら、ADCと一緒に仕掛ける。"],
+    ["中盤（6〜11レベル）","ジャングラーと一緒に、Eで速く移動してほかのレーンへ。"],
+    ["終盤（11レベル〜）","集団戦は敵の中に降りてR。"]],
+  checks:["相手SUPは得意？苦手？（下の相性を見る）","Eで味方と一緒に近づく","Wで降りて打ち上げ","降りたら足が遅いことを忘れない","Rは敵が固まったところで","味方の範囲攻撃に合わせる"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブラウム SUP早見帳｜BPノート</title>
+<meta name="description" content="ブラウム（SUP）を5分で確認できる解説。盾での守り方、パッシブのスタン、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"201",id:"Braum",slug:"braum",pos:"UTILITY",name:"ブラウム",role:"タンク",title:"フレヨルドの漢気",
+  lead:"盾（E）で味方を守るサポートです。遠距離の攻撃を盾で受け止め、パッシブを4回重ねると敵がスタンします。「味方の前に立ってE」が一番の仕事です。",
+  wins:[
+    ["Eで遠距離攻撃を止める","盾を構えた方向から来る遠距離攻撃を、体で止める。"],
+    ["パッシブを4回","味方の通常攻撃でも重なる。4回でスタン。"],
+    ["Wで味方の前へ","味方に跳んで、敵とのあいだに着地。防御も上がる。"]],
+  skillsH:"スキル：守るのが仕事",
+  skillsSub:"Wで味方のそばへ跳び、Eで守り、QとADCの攻撃でパッシブを重ねてスタンさせます。",
+  skills:[
+    ["P",null,"通常攻撃で重なり、4回でスタン。1回付いた敵には、味方の通常攻撃でも重なる。"],
+    ["Q",0,"氷を飛ばし、最初に当たった敵にダメージとスロウ。パッシブが1回付く。"],
+    ["W",1,"味方チャンピオンかミニオンに跳ぶ。近くに敵がいると、味方と敵のあいだに着地。そのあと防御アップ。"],
+    ["E",2,"盾を構え、その方向から来る遠距離攻撃を止める。最初の1発はダメージなし。"],
+    ["R",3,"地割れを起こし、周りと線上の敵を打ち上げる。しばらくスロウの範囲が残る。"]],
+  keys:{nav:"守り方",h:"盾で守る",
+    sub:"ブラウムは、狙われた味方の前に立つのが仕事です。",
+    cards:[
+      {lv:"跳ぶ",sp:1,title:"Wで味方へ",txt:"狙われている味方に跳ぶ。"},
+      {lv:"構える",sp:2,title:"Eで受ける",txt:"敵の方向に構える。遠距離の攻撃や大技を止める。"},
+      {lv:"止める",sp:0,title:"Qから重ねる",txt:"Qでパッシブを付けて、ADCの通常攻撃で重ねてスタン。"}],
+    alt:"レーンではADCの近くに立ちましょう。一緒に通常攻撃を重ねると、早くスタンが入ります。"},
+  combo:{h:"コンボ：Q → 通常攻撃 → ADCの攻撃",sub:"パッシブを4回重ねるとスタンです。",
+    steps:[["Qを当てる",0],["通常攻撃","P"],["ADCの攻撃で重ねる",null],["4回でスタン","P",true],["Rで打ち上げ",3]],
+    alt:"敵が飛び込んできたら、Wで味方の前に跳んでEを構えます。"},
+  phases:[
+    ["序盤（〜6レベル）","ADCと一緒に通常攻撃でパッシブを重ねる。"],
+    ["中盤（6〜11レベル）","ジャングラーと一緒に視界を取り、狙われた味方をWとEで守る。"],
+    ["終盤（11レベル〜）","集団戦は後衛の前に立ってE。Rで飛び込んできた敵を止める。"]],
+  checks:["相手SUPは得意？苦手？（下の相性を見る）","ADCの近くに立つ","Qでパッシブを付けてから重ねる","狙われた味方にW→E","Eは敵の方向に構える","Rで飛び込んでくる敵を止める"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

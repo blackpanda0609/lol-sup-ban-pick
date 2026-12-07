@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブリッツクランク SUP早見帳｜BPノート</title>
+<meta name="description" content="ブリッツクランク（SUP）を5分で確認できる解説。Qの当て方、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"53",id:"Blitzcrank",slug:"blitzcrank",pos:"UTILITY",name:"ブリッツクランク",role:"タンク",title:"偉大なるスチームゴーレム",
+  lead:"Qのロケットグラブで敵を引き寄せるサポートです。1回当たれば、そのまま倒せることも多いチャンプ。「Qを投げるタイミング」と「当たったらすぐE」を覚えましょう。",
+  wins:[
+    ["Qで引き寄せ","最初に当たった敵をつかんで引き寄せ、スタン。"],
+    ["Eで打ち上げ","引き寄せたらすぐEで打ち上げて、逃がさない。"],
+    ["Rでシールドを消す","周りの敵のシールドを消し、少しの間スキルを使えなくする。"]],
+  skillsH:"スキル：主役はQ",
+  skillsSub:"Qで引き寄せ、Eで打ち上げ、ADCが攻撃する時間を作ります。",
+  skills:[
+    ["P",null,"体力が減ると、マナの量に応じたシールドが付く。"],
+    ["Q",0,"手を飛ばし、最初に当たった敵をつかんで引き寄せ、スタン。"],
+    ["W",1,"移動速度と攻撃速度が大きく上がる。効果が切れると、少しの間スロウ。"],
+    ["E",2,"次の通常攻撃のダメージが2倍になり、相手を打ち上げる。"],
+    ["R",3,"通常攻撃した敵に印。発動すると、周りの敵のシールドを消してダメージと短いサイレンス。"]],
+  keys:{nav:"Qの当て方",h:"Qの当て方",
+    sub:"Qは最初に当たったものをつかみます。ミニオンに当たると敵まで届きません。",
+    cards:[
+      {lv:"狙う",sp:0,title:"ミニオンの間が空いたら",txt:"敵とのあいだにミニオンがいないときに投げる。"},
+      {lv:"待つ",sp:0,title:"茂みから",txt:"茂みに隠れて、相手が近づいてきたら投げる。"},
+      {lv:"続ける",sp:2,title:"当たったらE",txt:"引き寄せたらすぐEで打ち上げ、ADCが攻撃する時間を作る。"}],
+    alt:"Qが外れたら、次が戻るまで無理に前に出ないこと。外したあとは反撃を受けやすくなります。"},
+  combo:{h:"コンボ：Q → E → R",sub:"引き寄せて、打ち上げて、逃げ道を消します。",
+    steps:[["Qで引き寄せ",0,true],["Eで打ち上げ",2,true],["通常攻撃",null],["Rでサイレンス",3]],
+    alt:"Wで近づいてからEで打ち上げる使い方もあります。Qが外れたあとの追撃に。"},
+  phases:[
+    ["序盤（〜6レベル）","茂みからQを狙う。当たったらADCと一緒に攻撃。"],
+    ["中盤（6〜11レベル）","ジャングラーと一緒に、敵のジャングルで待ち伏せする。"],
+    ["終盤（11レベル〜）","集団戦の前に、敵の大事なチャンプをQで引き寄せる。"]],
+  checks:["相手SUPは得意？苦手？（下の相性を見る）","ミニオンの間が空いたときにQ","当たったらすぐE","Qが外れたら下がる","茂みを使う","ADCに仕掛けるタイミングを伝える"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

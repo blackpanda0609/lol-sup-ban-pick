@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>イレリア TOP早見帳｜BPノート</title>
+<meta name="description" content="イレリア（TOP）を5分で確認できる解説。Qがすぐ戻るしくみ、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"39",id:"Irelia",slug:"irelia",pos:"TOP",name:"イレリア",role:"ファイター",title:"飛刃の舞い手",
+  lead:"スキルを当てて攻撃速度を上げ、Qで飛び回って戦うチャンプです。Qは「倒せる相手」か「印が付いた相手」に使うと、すぐもう一度使えます。このしくみと、Eのスタンの当て方を押さえましょう。",
+  wins:[
+    ["Qをすぐ戻す","ミニオンのとどめや、印が付いた敵にQを使うと、すぐもう一度使える。ミニオンを足場にして近づく。"],
+    ["パッシブを最大に","スキルを当てるたびに攻撃速度が上がり、最大になると通常攻撃にダメージが付く。最大の状態で戦う。"],
+    ["Eでスタンして印","2枚の刃の間に挟むとスタンと印。印の相手にQを入れると、Qが戻る。"]],
+  skillsH:"スキル：Qでつなぐ",
+  skillsSub:"EやRで印を付け、Qで飛び込み、印かとどめでQを戻します。",
+  skills:[
+    ["P",null,"スキルを当てるとスタックがたまり、攻撃速度が上がる。最大になると通常攻撃に追加ダメージ。"],
+    ["Q",0,"前に飛んで攻撃し、体力を回復。相手を倒すか、印が付いた相手ならCDがすぐ戻る。"],
+    ["W",1,"ためて攻撃。長くためるほど痛い。ためている間は受ける物理ダメージが減るので、相手の大技を受けるときに。"],
+    ["E",2,"刃を2枚置く。2枚が引き合い、間に挟まれた敵にダメージとスタン、印。"],
+    ["R",3,"刃を飛ばし、当たった敵に印。そのあと刃の壁ができ、越えた敵にダメージとスロウ。"]],
+  keys:{nav:"Qのしくみ",h:"Qがすぐ戻る2つの条件",
+    sub:"イレリアの強さは、Qを何回続けて使えるかで決まります。",
+    cards:[
+      {lv:"条件1",sp:0,title:"倒すと戻る",txt:"ミニオンを倒しながらQで進むと、何回でも飛べる。相手に近づく足場にする。"},
+      {lv:"条件2",sp:2,title:"印で戻る",txt:"EやRで印が付いた相手にQを当てると戻る。印→Q→次の印、で追い続ける。"},
+      {lv:"注意",sp:0,title:"戻らないQ",txt:"倒せない、印も付いていない相手へのQは、ふつうにCDに入る。逃げ道がなくなるので気を付ける。"}],
+    alt:"ミニオンが多いところほど強く、少ないところでは弱くなります。戦う前に、近くのミニオンの体力を見ておきましょう。"},
+  combo:{h:"コンボ：E → Q → 通常攻撃",sub:"パッシブを最大にしてから殴り合うのが基本です。",
+    steps:[["Eの1枚目を置く",2],["2枚目で挟んでスタン",2,true],["印の相手にQ",0,true],["通常攻撃",null],["Wをためて攻撃",1],["とどめのQ",0]],
+    alt:"集団戦では、Rで何人かに印を付けてから、Qで印の相手を順に飛び移ります。"},
+  phases:[
+    ["序盤（〜6レベル）","ミニオンの体力が少ないときにQで近づいて殴る。パッシブを最大にした状態で戦う。"],
+    ["中盤（6〜11レベル）","サイドレーンでミニオンを押しながら、1対1で勝てる相手を狙う。"],
+    ["終盤（11レベル〜）","集団戦はRで印をばらまき、Qで印を渡って後ろの敵へ。"]],
+  checks:["相手TOPは得意？苦手？（下の相性を見る）","戦う前にパッシブを最大にする","Qはミニオンのとどめか、印の相手に","Eは2枚で挟む（1枚目の位置を考える）","相手の大技はWで受ける","ミニオンが少ないときは無理をしない"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

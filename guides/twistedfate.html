@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ツイステッド・フェイト MID早見帳｜BPノート</title>
+<meta name="description" content="ツイステッド・フェイト（MID）を5分で確認できる解説。カードの選び方、Rでのワープ、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"4",id:"TwistedFate",slug:"twistedfate",pos:"MIDDLE",name:"ツイステッド・フェイト",role:"メイジ",title:"不敗のイカサマ師",
+  lead:"カードを選んで投げ、Rでマップのどこへでもワープできるチャンプです。黄色のカード（スタン）で敵を止め、Rでほかのレーンを助けに行くのが勝ち方。「Wのカードの選び方」と「Rでワープ」を覚えましょう。",
+  wins:[
+    ["黄色のカードでスタン","Wのカードを黄色で止めると、次の通常攻撃でスタン。"],
+    ["Rでワープ","Rで敵全員の姿が見え、そのあと指定した場所へワープ。ほかのレーンを助ける。"],
+    ["Qで遠くから","Qは3枚のカードが扇状に飛ぶ。ミニオンや遠くの敵に。"]],
+  skillsH:"スキル：W（カード）とR（ワープ）",
+  skillsSub:"Wでカードを選んで通常攻撃に効果を付け、Rでほかのレーンへ移動します。",
+  skills:[
+    ["P",null,"ユニットを倒すたびに、追加のゴールドがもらえる。"],
+    ["Q",0,"3枚のカードを扇状に投げる。敵を貫通してダメージ。"],
+    ["W",1,"カードを選んで、次の通常攻撃に効果を付ける。青＝マナ回復、赤＝範囲ダメージとスロウ、黄＝スタン。"],
+    ["E",2,"通常攻撃4回ごとに追加ダメージ。自動で攻撃速度も上がる。"],
+    ["R",3,"敵チャンピオン全員の姿が見える。そのあと、指定した場所へワープできる。"]],
+  keys:{nav:"カード",h:"Wのカードの選び方",
+    sub:"Wを押すと、カードが青・赤・黄の順に切り替わります。もう一度押して止めます。",
+    cards:[
+      {lv:"黄",sp:1,title:"黄色：スタン",txt:"敵を止めたいとき。ガンクやRでワープしたあとはこれ。"},
+      {lv:"赤",sp:1,title:"赤：範囲とスロウ",txt:"ミニオンの群れをまとめて倒すとき。"},
+      {lv:"青",sp:1,title:"青：マナ",txt:"マナが少ないとき。ミニオンに当ててマナを回復。"}],
+    alt:"黄色を素早く止める練習をしておくと、戦いで迷いません。"},
+  combo:{h:"コンボ：黄色 → Q",sub:"スタンさせてから、止まった相手にQを当てます。",
+    steps:[["Wで黄色を選ぶ",1],["通常攻撃でスタン",null,true],["Qを当てる",0,true],["通常攻撃",null]],
+    alt:"Rでワープするときは、着いた瞬間に黄色で止められるよう、先にWを押しておきます。"},
+  phases:[
+    ["序盤（〜6レベル）","Qと赤のカードでミニオンを取る。"],
+    ["中盤（6〜11レベル）","レベル6からRでほかのレーンへ。ワープした先で黄色のカード。"],
+    ["終盤（11レベル〜）","集団戦は黄色で1人を止める役。Rで敵の位置を見て味方に伝える。"]],
+  checks:["相手MIDは得意？苦手？（下の相性を見る）","黄色のカードを素早く止められる","レベル6からRでほかのレーンを助ける","ワープの前にWを押しておく","マナが少ないときは青","ミニオンは赤やQでまとめて"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リー・シン JG早見帳｜BPノート</title>
+<meta name="description" content="リー・シン（JG）を5分で確認できる解説。QとWでの動き方、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"64",id:"LeeSin",slug:"leesin",pos:"JUNGLE",name:"リー・シン",role:"ファイター",title:"盲目の修行僧",
+  lead:"QとWで飛び回り、Rで敵を蹴り飛ばすチャンプです。序盤のガンクが強く、試合を早く動かせます。操作は難しめなので、まずは「Qを当てて飛ぶ」「Wで味方に飛ぶ」の2つから慣れましょう。",
+  wins:[
+    ["Qで飛びつく","1回目のQが当たったら、2回目で相手まで飛ぶ。ガンクはここから。"],
+    ["Wで寄る・逃げる","味方（ワードやミニオンも）に飛んでシールド。逃げ道にも、近づく手段にもなる。"],
+    ["Rで蹴る","相手を後ろへ蹴り飛ばす。蹴った相手にぶつかった敵も打ち上がる。"]],
+  skillsH:"スキル：どれも2回使える",
+  skillsSub:"Q・W・Eは、1回目のあとに2回目を使えます。",
+  skills:[
+    ["P",null,"スキルを使ったあと、次の通常攻撃2回が速くなり、気（エネルギー）が回復する。"],
+    ["Q",0,"音波を飛ばして、最初に当たった敵にダメージ。",["2回目","当たった相手まで飛んでいく。相手の減った体力が多いほど痛い。"]],
+    ["W",1,"味方に飛んでシールド。味方チャンピオンなら、相手にもシールド。",["2回目","体力を吸収する効果（オムニヴァンプ）が付く。"]],
+    ["E",2,"地面を叩いて周りにダメージ。当たった敵の姿が見える。",["2回目","当たった敵にスロウ。"]],
+    ["R",3,"相手を蹴り飛ばしてダメージ。飛んだ相手にぶつかった敵にもダメージと打ち上げ。"]],
+  keys:{nav:"動き方",h:"QとWで動く",
+    sub:"スキルの間に通常攻撃を挟むと、気が回復して長く戦えます。",
+    cards:[
+      {lv:"入る",sp:0,title:"Qで飛ぶ",txt:"1回目が当たったら2回目で飛ぶ。外れたら無理をしない。"},
+      {lv:"逃げる",sp:1,title:"Wで味方へ",txt:"味方やワード、ミニオンに飛ぶ。危ないときの逃げ道として残しておく。"},
+      {lv:"仕上げる",sp:3,title:"Rで蹴る",txt:"相手を味方の方へ蹴り返すと、逃がさず倒せる。"}],
+    alt:"有名な「ワードに飛んでから蹴る」動きは難しいので、最初はQで近づいてRを使うだけで十分です。"},
+  combo:{h:"コンボ：Q → Q → E → R",sub:"当てて、飛んで、遅くして、蹴ります。",
+    steps:[["Qを当てる",0,true],["2回目のQで飛ぶ",0],["通常攻撃","P"],["Eで攻撃、2回目でスロウ",2],["Rで蹴る",3,true]],
+    alt:"スキルの間に通常攻撃を2回挟むと、気が回復します。気が切れると何もできなくなるので注意。"},
+  phases:[
+    ["序盤（〜6レベル）","リー・シンは序盤が強い。レベル3からガンクを狙う。"],
+    ["中盤（6〜11レベル）","ドラゴンやヴォイドグラブの周りで1人を捕まえる。"],
+    ["終盤（11レベル〜）","後半は力が落ちやすい。Rで敵の大事なチャンプを味方の方へ蹴る。"]],
+  checks:["相手JGは得意？苦手？（下の相性を見る）","レベル3でガンクに行くレーンを1つ決めた","Qが外れたら無理をしない","逃げ道にWを残す","スキルの間に通常攻撃を挟む","後半はRで大事な敵を味方の方へ"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

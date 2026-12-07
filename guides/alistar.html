@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アリスター SUP早見帳｜BPノート</title>
+<meta name="description" content="アリスター（SUP）を5分で確認できる解説。W→Qの仕掛け方、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"12",id:"Alistar",slug:"alistar",pos:"UTILITY",name:"アリスター",role:"タンク",title:"ミノタウロスの戦士",
+  lead:"打ち上げ（Q）と頭突き（W）で敵を止める、仕掛け役のサポートです。一番の武器は「W→Q」のコンボ。Rで行動妨害を解除して、前で耐えられます。",
+  wins:[
+    ["W→Qで打ち上げ","Wで飛び込んで、すぐQで打ち上げる。"],
+    ["Rで前に立つ","行動妨害を全部解除して、受けるダメージを減らす。"],
+    ["敵を止めて回復","敵を止めたり、近くで敵が倒れたりすると、自分と味方を回復できる。"]],
+  skillsH:"スキル：止めるのが仕事",
+  skillsSub:"WとQで敵を止め、Eでスタンを追加し、Rで前に立って耐えます。",
+  skills:[
+    ["P",null,"敵チャンピオンを止めるか、近くで敵が倒れると「咆哮」がたまる。最大になると、自分と近くの味方を回復。"],
+    ["Q",0,"地面を叩いて、周りの敵を打ち上げる。"],
+    ["W",1,"相手に頭突きをして、突き飛ばす。"],
+    ["E",2,"周りを踏みつけてダメージ。敵チャンピオンに当てるとスタックがたまり、最大で次の通常攻撃がスタン。"],
+    ["R",3,"行動妨害を全部解除し、少しの間、受けるダメージを減らす。"]],
+  keys:{nav:"W→Q",h:"W→Qの使い方",
+    sub:"アリスターの仕掛けは、ほぼW→Qから始まります。",
+    cards:[
+      {lv:"入る",sp:1,title:"Wで頭突き",txt:"相手に飛び込みながら突き飛ばす。"},
+      {lv:"止める",sp:0,title:"すぐQ",txt:"Wで飛んでいる途中にQを押すと、相手が遠くへ飛ぶ前に打ち上げられる。"},
+      {lv:"守る",sp:1,title:"Wで味方を守る",txt:"味方に飛び込んでくる敵を、Wで遠くへ押し返す。"}],
+    alt:"WとQを両方使うとマナを多く使います。仕掛ける前にマナの残りを確認しましょう。"},
+  combo:{h:"コンボ：W → Q → E",sub:"飛び込んで打ち上げたら、Eでスタンを重ねます。",
+    steps:[["Wで飛び込む",1],["すぐQで打ち上げ",0,true],["Eで踏みつけ",2],["通常攻撃でスタン",null,true],["危ないときはR",3]],
+    alt:"仕掛けるときは、ADCが付いて来られる距離かどうかを先に見ます。"},
+  phases:[
+    ["序盤（〜6レベル）","レベル2でW→Qが使えるようになる。ADCと一緒に仕掛ける。"],
+    ["中盤（6〜11レベル）","ジャングラーと一緒に視界を取り、W→Qで1人を捕まえる。"],
+    ["終盤（11レベル〜）","集団戦の始め役。Rで耐えながら前に立つ。"]],
+  checks:["相手SUPは得意？苦手？（下の相性を見る）","W→Qを素早く押す","仕掛ける前にマナを確認","ADCが付いて来られるか見る","Rで前に立って耐える","Wで味方に来た敵を押し返す"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

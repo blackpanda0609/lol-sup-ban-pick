@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ダリウス TOP早見帳｜BPノート</title>
+<meta name="description" content="ダリウス（TOP）を5分で確認できる解説。出血の重ね方、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"122",id:"Darius",slug:"darius",pos:"TOP",name:"ダリウス",role:"ファイター",title:"ノクサスの戦斧",
+  lead:"出血を5回重ねて強くなり、Rでとどめを刺すチャンプです。殴り合いはとても強い反面、逃げるスキルがありません。「Qは外側の刃で当てる」「出血を重ねてからR」の2つを覚えましょう。",
+  wins:[
+    ["Qの刃で回復","Qは外側の刃に当てると大ダメージと回復。内側の柄では弱い。"],
+    ["出血を5回","出血を5回重ねると攻撃力が大きく上がる。この状態で戦う。"],
+    ["Rでとどめ","出血が多いほどRが痛い。倒せると、少しの間すぐもう一度使える。"]],
+  skillsH:"スキル：出血を重ねる",
+  skillsSub:"Eで引き寄せ、Wと通常攻撃で出血を重ね、Qで回復し、Rでとどめを刺します。",
+  skills:[
+    ["P",null,"通常攻撃や攻撃スキルが当たった敵が出血する。最大5回まで重なり、5回で攻撃力が大きく上がる。"],
+    ["Q",0,"斧を振って周りを攻撃。外側の刃に当たった敵には大ダメージ。刃が当たった敵チャンピオンの数に応じて回復。"],
+    ["W",1,"次の通常攻撃で出血させ、スロウを与える。"],
+    ["E",2,"刃で敵を引っかけて引き寄せる。自動で、相手の物理防御を一部無視する。"],
+    ["R",3,"敵チャンピオンに飛びかかって確定ダメージ。出血が多いほど痛い。倒すと、少しの間すぐ使える。"]],
+  keys:{nav:"出血",h:"出血を重ねてから倒す",
+    sub:"ダリウスのダメージは、出血の数で決まります。",
+    cards:[
+      {lv:"引く",sp:2,title:"Eで引き寄せ",txt:"逃げる相手や、少し離れた相手を引き寄せる。"},
+      {lv:"重ねる",sp:1,title:"Wと通常攻撃",txt:"近くで殴り続けて出血を重ねる。Wのスロウで逃がさない。"},
+      {lv:"決める",sp:3,title:"Rでとどめ",txt:"出血が多いほど痛い。倒せばすぐもう一度使えるので、次の敵にも。"}],
+    alt:"逃げるスキルがないので、Eやフラッシュを使ったあとは引きどきです。敵のジャングラーが見えないときは前に出すぎないこと。"},
+  combo:{h:"コンボ：E → W → Q → R",sub:"引き寄せて、出血を重ねて、とどめを刺します。",
+    steps:[["Eで引き寄せ",2],["Wでスロウ",1],["通常攻撃で出血","P"],["Qを外側の刃で",0,true],["Rでとどめ",3,true]],
+    alt:"Qは相手が刃の位置に来るように、少し離れて振ります。近すぎると柄に当たって弱くなります。"},
+  phases:[
+    ["序盤（〜6レベル）","序盤から殴り合いが強い。相手が近づいたら出血を重ねて戦う。"],
+    ["中盤（6〜11レベル）","サイドで1対1を仕掛ける。相手のジャングラーのガンクに注意。"],
+    ["終盤（11レベル〜）","集団戦では、Rで1人倒したら次の敵にRをつなぐ。"]],
+  checks:["相手TOPは得意？苦手？（下の相性を見る）","Qは外側の刃で当てる","出血を5回重ねてから戦う","Rはとどめに（倒せばもう一度使える）","逃げるスキルがないので深追いしない","相手のジャングラーの位置を気にする"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

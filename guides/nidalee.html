@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ニダリー JG早見帳｜BPノート</title>
+<meta name="description" content="ニダリー（JG）を5分で確認できる解説。人とクーガーの使い分け、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"76",id:"Nidalee",slug:"nidalee",pos:"JUNGLE",name:"ニダリー",role:"アサシン",title:"半獣の狩人",
+  lead:"人の姿で槍を投げ、クーガーの姿で飛びかかって倒すチャンプです。槍が当たった相手には、クーガーのスキルが強くなります。操作は難しめなので、まず「槍を当ててから変身」を覚えましょう。",
+  wins:[
+    ["遠くから槍","人のQは遠くまで飛ぶほど痛い。当たった相手には印が付く。"],
+    ["印の相手に飛ぶ","印が付いた相手には、クーガーのWで遠くまで飛べて、ダメージも増える。"],
+    ["速く狩る","クーガーのスキルでキャンプを速く狩る。人のEで回復しながら回る。"]],
+  skillsH:"スキル：2つの姿でQ・W・E",
+  skillsSub:"Rで姿を切り替えると、Q・W・Eが別のスキルになります。",
+  skills:[
+    ["P",null,"茂みに入ると足が速くなる。槍か罠が当たった相手に印が付き、印の相手へのクーガーのスキルが強くなる。"],
+    ["Q",0,"人：槍を投げる。遠くで当たるほど痛い。",["クーガー","次の通常攻撃で大ダメージ。相手の減った体力が多いほど痛い。"]],
+    ["W",1,"人：罠を置く。踏んだ敵にダメージ、姿が見える。",["クーガー","指定した方向へジャンプして、着地した場所にダメージ。印の相手へは遠くまで飛べる。"]],
+    ["E",2,"人：味方の体力を回復し、少しの間攻撃速度を上げる。",["クーガー","前方を爪で攻撃。"]],
+    ["R",3,"人とクーガーを切り替える。"]],
+  keys:{nav:"2つの姿",h:"人で当てて、クーガーで仕上げる",
+    sub:"人の姿は遠くから当てる役、クーガーは近づいて倒す役です。",
+    cards:[
+      {lv:"当てる",sp:0,title:"人のQ（槍）",txt:"遠くから当てると大ダメージと印。ガンクはこれを当ててから。"},
+      {lv:"飛ぶ",sp:1,title:"クーガーのW",txt:"印の相手には遠くまで飛べる。槍が当たったら、すぐ変身して飛ぶ。"},
+      {lv:"治す",sp:2,title:"人のE",txt:"戦いのあとに自分や味方を回復。ジャングルでもこまめに使う。"}],
+    alt:"槍が当たっていないときに飛び込むのは危険です。外したら、次の槍を待ちます。"},
+  combo:{h:"コンボ：槍 → 変身 → 飛ぶ → 爪 → 噛みつき",sub:"槍が当たったら、すぐクーガーになって仕上げます。",
+    steps:[["人のQで槍",0,true],["Rでクーガーに",3],["クーガーのWで飛ぶ",1,true],["クーガーのEで爪",2],["クーガーのQでとどめ",0,true]],
+    alt:"罠（人のW）を茂みや通り道に置いておくと、敵が来たのがわかります。"},
+  phases:[
+    ["序盤（〜6レベル）","キャンプを速く狩る。相手のジャングルに入って、キャンプを取るのも得意。"],
+    ["中盤（6〜11レベル）","槍で体力を削ってから、ドラゴンなどの戦いに入る。"],
+    ["終盤（11レベル〜）","後半は倒されやすい。集団戦は遠くから槍を当て、弱った相手だけを狙う。"]],
+  checks:["相手JGは得意？苦手？（下の相性を見る）","最初のジャングルルートを決めた","槍を当ててから飛び込む","人のEで回復を忘れない","罠を茂みや通り道に置く","後半は遠くから槍で削る"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

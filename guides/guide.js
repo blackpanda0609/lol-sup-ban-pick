@@ -2,8 +2,9 @@
 // 数字（勝率・時間帯・ビルド・相性）は BPノートの data/、スキル名・CD・画像は Data Dragon から。
 {
 const GD=window.GUIDE;
-// ガイドがあるチャンプ（ページ下の「ほかのガイド」とBPノート本体のボタンに使う）
-const LIST=[["khazix","Khazix","カ＝ジックス"],["reksai","RekSai","レク＝サイ"],["lillia","Lillia","リリア"],["zyra","Zyra","ザイラ"],["elise","Elise","エリス"],["sejuani","Sejuani","セジュアニ"]];
+// ガイドの一覧は list.js（このファイルより先に読み込む）
+// タブのアイコン（ページ側に無ければ入れる）
+if(!document.querySelector("link[rel=icon]")){const l=document.createElement("link");l.rel="icon";l.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1c4.5 4.5 7 8 7 11.5a7 7 0 0 1-14 0C9 9 11.5 5.5 16 1z' fill='%23855400'/%3E%3Cellipse cx='16' cy='13' rx='4' ry='2.6' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='13' r='1.4' fill='%23855400'/%3E%3Crect x='14.6' y='19' width='2.8' height='8' rx='1' fill='%23855400'/%3E%3Cpath d='M9 31h14l-2.5-4h-9z' fill='%23855400'/%3E%3C/svg%3E";document.head.appendChild(l);}
 const DATA_BASES=["../data/","https://raw.githubusercontent.com/blackpanda0609/lol-sup-ban-pick/main/data/"];
 const DDC="https://ddragon.leagueoflegends.com/cdn";
 let DD="16.23.1",C=null;
@@ -13,10 +14,13 @@ const getJSON=(u,o)=>fetch(u,o).then(r=>{if(!r.ok)throw new Error(r.status);retu
 const pct=(w,g)=>(w/g*100).toFixed(1)+"%";
 const N=n=>Number(n).toLocaleString("ja-JP");
 const spImg=i=>!C?"":i==="P"?`${DDC}/${DD}/img/passive/${C.passive.image.full}`:`${DDC}/${DD}/img/spell/${C.spells[i].image.full}`;
-const cdTxt=i=>{if(!C||i===null)return "";const v=C.spells[i].cooldown.map(n=>+(+n).toFixed(1));if(v.every(n=>n===0))return "チャージ式";return "CD "+(v.every(n=>n===v[0])?v[0]:v[0]+"→"+v[v.length-1])+"秒";};
+const cdTxt=i=>{if(!C||i===null)return "";const v=C.spells[i].cooldown.map(n=>+(+n).toFixed(1));if(v.every(n=>n===0))return "CDなし";return "CD "+(v.every(n=>n===v[0])?v[0]:v[0]+"→"+v[v.length-1])+"秒";};
 const ic=sp=>sp===undefined||sp===null?"":`<img class="dd" data-sp="${sp}" alt="">`;
 const POS=GD.pos||"JUNGLE",PLAB={JUNGLE:"JG",TOP:"TOP",MIDDLE:"MID",BOTTOM:"BOT",UTILITY:"SUP"}[POS];
-const TAB={JUNGLE:"jungle",TOP:"top",MIDDLE:"mid",BOTTOM:"bot",UTILITY:"sup"}[POS];
+const TAB={JUNGLE:"jungle",TOP:"top",MIDDLE:"mid",BOTTOM:"adc",UTILITY:"sup"}[POS];
+const MU_SUB=POS==="JUNGLE"?"苦手な相手とは1対1を避け、反対側のジャングルやレーンを回ります。"
+  :POS==="UTILITY"||POS==="BOTTOM"?"苦手な相手には、ADCとサポートで無理に仕掛けず、タワーの近くでミニオンを取ってジャングラーを待ちます。"
+  :"苦手な相手には無理に戦わず、ミニオンを取ることを優先して、ジャングラーの助けを待ちます。";
 
 // ページ本体
 document.title=`${GD.name} ${PLAB}早見帳｜BPノート`;
@@ -73,7 +77,7 @@ $("app").innerHTML=`
 </section>
 <section id="matchup">
   <h2>相手の${PLAB}との相性</h2>
-  <p class="sub">30試合以上ある組み合わせだけ。苦手な相手とは1対1を避け、反対側のジャングルやレーンを回ります。</p>
+  <p class="sub">30試合以上ある組み合わせだけ。${MU_SUB}</p>
   <div class="card mu"><div><h3 class="up">得意</h3><ul id="best"></ul></div><div><h3 class="dn">苦手</h3><ul id="worst"></ul></div></div>
 </section>
 <section id="check">
@@ -84,7 +88,7 @@ $("app").innerHTML=`
 </section>
 <section id="others">
   <h2>ほかのガイド</h2>
-  <div class="others">${LIST.map(([s,id,nm])=>`<a href="${s}.html"${s===GD.slug?' aria-current="page"':""}><img class="dd" data-img="champion/${id}.png" alt="">${nm}</a>`).join("")}</div>
+  ${window.guideOthersHTML?window.guideOthersHTML(GD.slug):""}
 </section>
 <footer>
   <p id="src">数字は BPノート の集計（JP・KR エメラルド以上のソロランク）です。スキルの名前・CD・アイコンは Riot の Data Dragon から。試合数の少ない数字は参考程度に見てください。</p>
@@ -128,7 +132,7 @@ function drawData(ST,B,ITEMS,NAMES){
   const m=r=>`<span class="meta">${N(r[0])}試合・${pct(r[1],r[0])}</span>`;
   const seq=k=>k.split("").map(x=>`<span class="it"><img src="${spImg("QWER".indexOf(x))}" alt="">${x}</span>`).join(`<span class="arw">›</span>`);
   const row=(h,body)=>body?`<div class="brow"><span>${h}</span><div class="its">${body}</div></div>`:"";
-  const sp=topN(b.spells,1)[0],SPN={4:["SummonerFlash","フラッシュ"],11:["SummonerSmite","スマイト"],6:["SummonerHaste","ゴースト"],14:["SummonerDot","イグナイト"],12:["SummonerTeleport","テレポート"],3:["SummonerExhaust","イグゾースト"]};
+  const sp=topN(b.spells,1)[0],SPN={4:["SummonerFlash","フラッシュ"],11:["SummonerSmite","スマイト"],6:["SummonerHaste","ゴースト"],14:["SummonerDot","イグナイト"],7:["SummonerHeal","ヒール"],21:["SummonerBarrier","バリア"],1:["SummonerBoost","クレンズ"],12:["SummonerTeleport","テレポート"],3:["SummonerExhaust","イグゾースト"]};
   const core=topN(b.core,3),st=topN(b.start,1)[0],ea=topN(b.early,1)[0],or=topN(b.order,1)[0],bo=topN(b.boots,2);
   $("build-sub").textContent=`よく使われる組み合わせと、その勝率です（${N(b.g)}試合から。スキル順・購入順は${N(b.tl||0)}試合）。`;
   $("builds").innerHTML=[

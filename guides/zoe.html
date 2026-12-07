@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゾーイ MID早見帳｜BPノート</title>
+<meta name="description" content="ゾーイ（MID）を5分で確認できる解説。眠りと長いQ、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"142",id:"Zoe",slug:"zoe",pos:"MIDDLE",name:"ゾーイ",role:"メイジ",title:"超常の遊び",
+  lead:"遠くまで飛ぶQと、眠らせるEで戦うメイジです。Qは長い距離を飛ぶほど痛いので、「Rで位置をずらしてQを長く飛ばす」のがコツ。眠らせてからQを当てると大ダメージです。操作は難しめです。",
+  wins:[
+    ["Eで眠らせる","当たると眠気のあと眠る。眠った相手を起こす攻撃はダメージが2倍。"],
+    ["Qは長く飛ばす","Qは真っすぐ飛んだ距離が長いほど痛い。Rで位置をずらして長く飛ばす。"],
+    ["Wで拾う","敵のサモナースペルや一部のアイテムのかけらを拾って、1回使える。"]],
+  skillsH:"スキル：EとQ",
+  skillsSub:"Eで眠らせ、Rで位置をずらして、長く飛ばしたQで起こします。",
+  skills:[
+    ["P",null,"スキルを使ったあと、次の通常攻撃に追加ダメージ。"],
+    ["Q",0,"星を飛ばし、途中で向きを変えられる。真っすぐ飛んだ距離が長いほど痛い。"],
+    ["W",1,"敵のサモナースペルや発動アイテムのかけらを拾って、1回使える。"],
+    ["E",2,"当たった相手に眠気を与え、そのあと眠らせる。眠りを覚ます攻撃は2倍のダメージ（上限あり）。"],
+    ["R",3,"近くの場所へ1秒だけ移動して、元の位置に戻る。"]],
+  keys:{nav:"眠り",h:"眠らせてから長いQ",
+    sub:"ゾーイのダメージは、眠りとQの距離で大きく変わります。",
+    cards:[
+      {lv:"眠らせる",sp:2,title:"Eを当てる",txt:"茂みや遠くから狙う。眠気が出ている間に、相手は逃げようとする。"},
+      {lv:"伸ばす",sp:3,title:"Rで位置をずらす",txt:"Rで前に出てQを撃ち、元の位置に戻る。Qが長い距離を飛んで痛くなる。"},
+      {lv:"起こす",sp:0,title:"Qで起こす",txt:"眠った相手に長いQを当てると、ダメージが2倍。"}],
+    alt:"眠っている相手は、ほかの攻撃でも起きてしまいます。最初の一発を長いQにしましょう。"},
+  combo:{h:"コンボ：E → R → Q → Q",sub:"眠らせてから、Rで距離を伸ばしたQで起こします。",
+    steps:[["Eで眠らせる",2,true],["Rで前へ移動",3],["Qを撃つ",0],["向きを変えて長く飛ばす",0,true],["通常攻撃（パッシブ）","P"]],
+    alt:"Rは必ず元の位置に戻るので、逃げる手段にはなりません。使う前の位置に気を付けましょう。"},
+  phases:[
+    ["序盤（〜6レベル）","Qで遠くから削る。スキルのあとの通常攻撃でミニオンを取る。"],
+    ["中盤（6〜11レベル）","眠り＋長いQで1人を倒せる。茂みからEを狙う。"],
+    ["終盤（11レベル〜）","集団戦は後ろから眠らせて、長いQで大事な敵を倒す。"]],
+  checks:["相手MIDは得意？苦手？（下の相性を見る）","眠らせてから長いQで起こす","Rで位置をずらしてQを長く","Wで拾えるかけらを確認","Rは元に戻るので逃げには使えない","前に出すぎない"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

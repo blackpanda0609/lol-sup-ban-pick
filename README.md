@@ -109,7 +109,10 @@ flowchart LR
 ```
 .
 ├── index.html                    # サイト本体（GitHub Pages で配信）
-├── guides/khazix.html            # チャンプ別の解説ページ（数字は data/ から読み込む）
+├── guides/                       # チャンプ別の解説ページ（数字は data/ から読み込む）
+│   ├── list.js                   # ガイドがあるチャンプの一覧（本体のボタンもここを見る）
+│   ├── guide.js / guide.css      # 共通の表示部分（各ページは手書きの解説だけを持つ）
+│   └── {チャンプ}.html            # 各ロールのTier Sと、JGのプール（全23体）
 ├── collector/collect.py          # 試合データの収集・集計
 ├── .github/workflows/collect.yml # 毎日の自動実行の設定
 ├── data/

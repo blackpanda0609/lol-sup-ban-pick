@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アニー MID早見帳｜BPノート</title>
+<meta name="description" content="アニー（MID）を5分で確認できる解説。スタンのため方、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"1",id:"Annie",slug:"annie",pos:"MIDDLE",name:"アニー",role:"メイジ",title:"闇の申し子",
+  lead:"スキルを4回使うと、次の攻撃スキルがスタンになる、わかりやすいメイジです。操作が簡単で、Rのティバーズで集団戦を一気に決められます。「スタンがたまっているか」をいつも見ておきましょう。",
+  wins:[
+    ["スタンを準備","スキル4回で、次の攻撃スキルがスタン付きになる。Eでもためられる。"],
+    ["Qでミニオンを倒す","Qでとどめを刺すと、マナが戻ってCDも短くなる。"],
+    ["Rで集団戦","ティバーズを呼んで範囲ダメージ。スタンがたまっていれば、まとめて止める。"]],
+  skillsH:"スキル：4回目でスタン",
+  skillsSub:"どのスキルでも4回使えば、次の攻撃スキル（Q・W・R）がスタン付きになります。",
+  skills:[
+    ["P",null,"スキルを4回使うと、次の攻撃スキルが相手をスタンさせる。試合開始時と復活時は、たまった状態で始まる。"],
+    ["Q",0,"火の玉で1体にダメージ。倒すとマナが戻り、CDが短くなる。"],
+    ["W",1,"扇状に炎を放ち、範囲の敵にダメージ。"],
+    ["E",2,"自分か味方1人にシールドと移動速度。攻撃してきた敵にダメージ。スタンをためるのにも使う。"],
+    ["R",3,"クマのティバーズを呼んで範囲ダメージ。ティバーズはそのまま敵を攻撃し続ける。"]],
+  keys:{nav:"スタン",h:"スタンのため方と使い方",
+    sub:"アニーの強さは、「スタンを持った状態で近づける」かどうかです。",
+    cards:[
+      {lv:"ためる",sp:2,title:"Eでためる",txt:"Eは敵がいなくても使える。戦う前にEでスタンをためておく。"},
+      {lv:"稼ぐ",sp:0,title:"Qでミニオン",txt:"Qでとどめを刺すとマナが戻る。スタンも1つたまる。"},
+      {lv:"決める",sp:3,title:"スタン付きのR",txt:"スタンがたまった状態でRを使うと、範囲の敵をまとめてスタン。"}],
+    alt:"射程が短いので、前に出すぎると先に狙われます。スタンがたまるまでは、ミニオンの後ろで待ちましょう。"},
+  combo:{h:"コンボ：（スタン）R → W → Q",sub:"スタンがたまった状態で、範囲の広いRかWから入ります。",
+    steps:[["Eでスタンをためる",2],["スタン付きのR",3,true],["W",1],["Q",0],["ティバーズが攻撃",null]],
+    alt:"フラッシュで近づいてからRを使うと、相手が逃げる前にまとめてスタンできます。"},
+  phases:[
+    ["序盤（〜6レベル）","Qでミニオンを取りながらスタンをためる。相手が近づいたら、スタン付きのQ。"],
+    ["中盤（6〜11レベル）","Rを持ってほかのレーンへ。スタン付きのRでまとめて止める。"],
+    ["終盤（11レベル〜）","集団戦はフラッシュ＋スタン付きのRで始める。"]],
+  checks:["相手MIDは得意？苦手？（下の相性を見る）","Qでミニオンを倒してマナを戻す","戦う前にスタンをためておく","スタン付きのRでまとめて止める","Eで味方を守る","射程が短いので前に出すぎない"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

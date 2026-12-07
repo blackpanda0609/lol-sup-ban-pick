@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ザヤ BOT早見帳｜BPノート</title>
+<meta name="description" content="ザヤ（BOT）を5分で確認できる解説。羽根の置き方と回収、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"498",id:"Xayah",slug:"xayah",pos:"BOTTOM",name:"ザヤ",role:"マークスマン",title:"反逆の刃",
+  lead:"落とした羽根をEで呼び戻して、敵を動けなくするADCです。羽根が多いほどEが強くなります。「羽根を置く→Eで回収」の流れと、Rで攻撃をかわせることを覚えましょう。",
+  wins:[
+    ["羽根をためる","Q、スキルのあとの通常攻撃、Rで羽根を落とす。"],
+    ["Eで止める","羽根を呼び戻して、通り道の敵にダメージ。たくさん当たると動けなくなる。"],
+    ["Rでかわす","空中にいる間は狙われない。大技をよけながら羽根をばらまける。"]],
+  skillsH:"スキル：羽根を置いてEで回収",
+  skillsSub:"Q・通常攻撃・Rで羽根を落とし、Eでまとめて呼び戻します。",
+  skills:[
+    ["P",null,"スキルを使ったあと、次の数回の通常攻撃が線上の敵全員に当たり、羽根を落とす。"],
+    ["Q",0,"2枚の刃を投げてダメージ。羽根を落とす。"],
+    ["W",1,"攻撃速度とダメージが上がる。敵チャンピオンを攻撃すると足も速くなる。"],
+    ["E",2,"落ちている羽根を全部呼び戻し、通り道の敵にダメージとスネア（動けなくする）。"],
+    ["R",3,"空中に飛んで少しの間狙われなくなり、刃を投げて羽根を落とす。"]],
+  keys:{nav:"羽根",h:"羽根を置いて、Eで回収",
+    sub:"羽根は自分のところへ戻ってきます。敵が「羽根と自分の間」に来るように立ちましょう。",
+    cards:[
+      {lv:"置く",sp:0,title:"Qで羽根",txt:"敵の向こう側へ投げると、Eで敵を通って戻ってくる。"},
+      {lv:"増やす",sp:1,title:"Wと通常攻撃",txt:"スキルのあとの通常攻撃でも羽根が落ちる。"},
+      {lv:"止める",sp:2,title:"Eで回収",txt:"羽根が敵を通るように位置を取ってからE。"}],
+    alt:"サポートが敵を止めたタイミングでEを使うと、当たりやすくなります。"},
+  combo:{h:"コンボ：Q → W → 通常攻撃 → E",sub:"羽根を落としてから、敵が羽根の線上に来たところでEを使います。",
+    steps:[["Qで羽根",0],["Wで攻撃速度",1],["通常攻撃で羽根を増やす","P"],["Eで呼び戻して止める",2,true],["危ないときはR",3,true]],
+    alt:"Rは攻撃をかわすのにも、羽根を大量に置くのにも使えます。かわしたあとにEで止めるのが強い流れです。"},
+  phases:[
+    ["序盤（〜6レベル）","通常攻撃でミニオンを取る。サポートが敵を止めたら、QとEで追撃。"],
+    ["中盤（6〜11レベル）","ドラゴンの周りで、サポートと一緒に戦う。"],
+    ["終盤（11レベル〜）","集団戦は後ろから攻撃。飛び込まれたらRでかわしてE。"]],
+  checks:["相手BOTは得意？苦手？（下の相性を見る）","羽根と敵の位置を見てE","大技はRでかわす","Wは戦い始めに","飛び込まれたらR→E","前に出すぎない"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

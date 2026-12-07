@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポッピー TOP早見帳｜BPノート</title>
+<meta name="description" content="ポッピー（TOP）を5分で確認できる解説。壁スタンとダッシュ止め、スキル、コンボ、ビルド、相性。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<script>try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">このページは JavaScript を使って表示します。</p></noscript></div>
+<script>
+window.GUIDE={
+  key:"78",id:"Poppy",slug:"poppy",pos:"TOP",name:"ポッピー",role:"タンク",title:"大鎚の守護者",
+  lead:"ダッシュを止めるWと、壁にぶつけてスタンさせるEを持つタンクです。相手の飛び込みを止めるのが得意。「Eは壁の近くで」「ダッシュを持つ相手にはW」の2つを覚えましょう。",
+  wins:[
+    ["Eで壁にぶつける","相手を壁まで押し込むとスタン。壁の近くで使う。"],
+    ["Wでダッシュを止める","周りの敵のダッシュを止めてスロウ。飛び込んでくる相手に強い。"],
+    ["Rで遠くへ飛ばす","ためて打つと敵を遠くへ殴り飛ばす。邪魔な相手を戦いから外す。"]],
+  skillsH:"スキル：止める（W）と押す（E）",
+  skillsSub:"Eで壁にぶつけ、Wで飛び込みを止め、Rで邪魔な相手を飛ばします。",
+  skills:[
+    ["P",null,"バックラーを投げて当てる。跳ね返って落ちた盾を拾うと、少しの間シールド。"],
+    ["Q",0,"ハンマーを振り下ろしてダメージとスロウ。少しあとに、その場所が爆発する。"],
+    ["W",1,"自動で物理防御と魔法防御が上がる（体力が減るほど上がる）。発動すると足が速くなり、周りの敵のダッシュを止める。"],
+    ["E",2,"相手に向かって突進して押す。相手が壁にぶつかるとスタン。"],
+    ["R",3,"ハンマーに力をためて、敵を遠くへ殴り飛ばす。"]],
+  keys:{nav:"止め方",h:"壁とダッシュ",
+    sub:"ポッピーは相手の動きを止めるのが仕事です。",
+    cards:[
+      {lv:"壁",sp:2,title:"Eは壁の近く",txt:"相手の後ろに壁があるときに使う。壁がないと押すだけで、スタンしない。"},
+      {lv:"守る",sp:1,title:"ダッシュ持ちにW",txt:"飛び込んでくる相手の近くでW。ダッシュが止まり、スロウが付く。"},
+      {lv:"外す",sp:3,title:"Rで飛ばす",txt:"戦いの中心にいる大事な敵を遠くへ。逃げるときにも使える。"}],
+    alt:"飛ばした相手はしばらく戻ってこられないので、Rはドラゴンやバロンの取り合いでも役に立ちます。"},
+  combo:{h:"コンボ：E → Q → 通常攻撃",sub:"壁の近くでEを当てると、そのあとの攻撃が当てやすくなります。",
+    steps:[["壁の近くでE",2,true],["Q",0],["通常攻撃",null],["パッシブの盾を拾う","P"],["逃げる敵にR",3]],
+    alt:"相手がダッシュで逃げそう、または飛び込んできそうなら、先にWを使います。"},
+  phases:[
+    ["序盤（〜6レベル）","Qと通常攻撃でミニオンを取る。相手が壁の近くに来たらE。"],
+    ["中盤（6〜11レベル）","ジャングラーのガンクに合わせて、Eで壁にぶつける。"],
+    ["終盤（11レベル〜）","集団戦は味方の後衛を守る。飛び込んでくる敵にWとE。"]],
+  checks:["相手TOPは得意？苦手？（下の相性を見る）","Eは壁の近くで","ダッシュを持つ相手にはWを残す","パッシブの盾を拾う","Rで大事な敵を戦いから外す","味方の後衛を守る"]
+};
+</script>
+<script src="list.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>
