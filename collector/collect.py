@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Riot API からエメラルド以上のソロランク試合を集め、
-レーン対面ごと・bot（ADC×サポート）の組み合わせごとの勝敗を数えて data/ に保存する。
+"""Riot API からソロランクの試合を集めて data/ に保存する。集める試合は2種類：
+
+  勝率（data/stats/）   シルバー〜プラチナの試合。BPノートの利用者（初心者〜中級者）に近いランクで、
+                        レーン対面ごと・bot（ADC×サポート）の組み合わせごとの勝敗、BAN、試合時間ごとの勝率を数える
+  ビルド（data/builds/）エメラルド以上の試合。ルーン・アイテム・スキル順は、上手な人の選び方を見せたいので上位から取る
 
 環境変数
   RIOT_API_KEY  必須。GitHub Actions では Secrets から渡す
   PLATFORMS     集めるサーバー（既定: jp1,kr）
   MAX_MINUTES   この時間で切り上げて保存する（既定: 340）
+  BUILD_SHARE   そのうちビルド用（エメラルド以上）に使う時間の割合（既定: 0.25）
   DAYS          何日前までの試合を見るか（既定: 3）
-  PAGES         ダイヤ・エメの各ディビジョンから読むページ数（既定: 4、1ページ約200人）
+  PAGES         各ディビジョンから読むページ数（既定: 2、1ページ約200人）
   RATE_2MIN     2分あたりのリクエスト上限（既定: 95。Production Key なら上げてよい）
-  TIMELINE_RATE スキル順・購入順のためにタイムラインも取る試合の割合（既定: 0.15）
+  TIMELINE_RATE スキル順・購入順のためにタイムラインも取る試合の割合（ビルド用の試合だけ。既定: 0.3）
 """
 import json
 import os
@@ -28,10 +32,11 @@ ROUTING = "asia"  # jp1 と kr の試合データはどちらも asia
 QUEUE = 420  # ソロ/デュオランク
 MAX_MINUTES = float(os.environ.get("MAX_MINUTES", "340"))
 DAYS = int(os.environ.get("DAYS", "3"))
-PAGES = int(os.environ.get("PAGES", "4"))
+PAGES = int(os.environ.get("PAGES", "2"))
 RATE_2MIN = int(os.environ.get("RATE_2MIN", "95"))
 DATA = Path(os.environ.get("DATA_DIR", "data"))
-TIMELINE_RATE = float(os.environ.get("TIMELINE_RATE", "0.15"))
+TIMELINE_RATE = float(os.environ.get("TIMELINE_RATE", "0.3"))
+BUILD_SHARE = float(os.environ.get("BUILD_SHARE", "0.25"))
 SKILL = {1: "Q", 2: "W", 3: "E"}
 # ビルドの集計で残す件数（多すぎるとファイルが大きくなるので、試合数の多い順にこれだけ残す）
 KEEP = {"runes": 15, "spells": 6, "items": 25, "boots": 8, "core": 15, "start": 8, "order": 6, "early": 8}
@@ -39,7 +44,13 @@ LEGEND, BOOTS = set(), set()
 
 POS = ["TOP", "JUNGLE", "MIDDLE", "BOTTOM", "UTILITY"]
 APEX = ["challengerleagues", "grandmasterleagues", "masterleagues"]
-DIVS = [(t, d) for t in ("DIAMOND", "EMERALD") for d in ("I", "II", "III", "IV")]
+ROMAN = ("I", "II", "III", "IV")
+# 勝率用：シルバー〜プラチナ（BPノートを使う人に近いランク）
+STAT_TIER = "SILVER-PLATINUM"
+STAT_DIVS = [(t, d) for t in ("PLATINUM", "GOLD", "SILVER") for d in ROMAN]
+# ビルド用：エメラルド以上（ルーン・アイテム・スキル順は上手な人の選び方を見せる）
+BUILD_TIER = "EMERALD+"
+BUILD_DIVS = [(t, d) for t in ("DIAMOND", "EMERALD") for d in ROMAN]
 
 START = time.time()
 
@@ -247,11 +258,12 @@ def count_timeline(tl, targets):
             add(b.setdefault("core", {}), ",".join(map(str, core)), win)
 
 
-def count_match(m, patch, stats, seed=None, builds=None):
-    """seed: この試合を見つけたプレイヤーの puuid。
-    今エメラルド以上にいる人の最近の試合は勝ちが多い（勝ったから今そのランクにいる）ので、
-    その人のレーン（とbotなら両チームのADC×サポート）は数えない。残りの8人は選び方と関係がないので偏らない。"""
-    """数えたら、タイムライン用に {participantId: (ビルド集計先, 勝ったか)} を返す。数えなかったら None。"""
+def count_match(m, patch, stats=None, seed=None, builds=None):
+    """stats を渡すと勝率を、builds を渡すとビルドを数える（どちらか片方だけでもよい）。
+    seed: この試合を見つけたプレイヤーの puuid。
+    今そのランクにいる人の最近の試合は、勝ち負けに偏りがある（勝って上がってきた人・負けて落ちてきた人）ので、
+    その人のレーン（とbotなら両チームのADC×サポート）は数えない。残りの8人は選び方と関係がないので偏らない。
+    数えたら、タイムライン用に {participantId: (ビルド集計先, 勝ったか)} を返す。数えなかったら None。"""
     info = (m or {}).get("info") or {}
     if info.get("queueId") != QUEUE:
         return None
@@ -268,12 +280,19 @@ def count_match(m, patch, stats, seed=None, builds=None):
     dur = int(info.get("gameDuration", 0))
     seed_pos = next((p.get("teamPosition") for p in info.get("participants", []) if seed and p.get("puuid") == seed), None)
     for pos in POS:
-        L = stats["lanes"].setdefault(pos, {"champs": {}, "vs": {}, "n": 0})
         if pos == seed_pos:
             continue
+        a, b = lane[(100, pos)], lane[(200, pos)]
+        if stats is None:
+            for me in (a, b):
+                if builds is not None:
+                    bd = builds.setdefault(pos, {}).setdefault(str(me["championId"]), {"g": 0, "tl": 0})
+                    count_build(bd, me, me["win"])
+                    targets[me.get("participantId")] = (bd, me["win"])
+            continue
+        L = stats["lanes"].setdefault(pos, {"champs": {}, "vs": {}, "n": 0})
         L["n"] = L.get("n", 0) + 1  # このレーンを数えた試合数（ピック率の分母）
         ext = L.setdefault("ext", {})
-        a, b = lane[(100, pos)], lane[(200, pos)]
         for me, op in ((a, b), (b, a)):
             add(L["champs"], me["championId"], me["win"])
             add(L["vs"].setdefault(str(me["championId"]), {}), op["championId"], me["win"])
@@ -294,6 +313,8 @@ def count_match(m, patch, stats, seed=None, builds=None):
                 b = builds.setdefault(pos, {}).setdefault(str(me["championId"]), {"g": 0, "tl": 0})
                 count_build(b, me, me["win"])
                 targets[me.get("participantId")] = (b, me["win"])
+    if stats is None:
+        return targets
     for t in (100, 200):
         if seed_pos in ("BOTTOM", "UTILITY"):
             break
@@ -315,16 +336,18 @@ def window_start(stats, now):
     return max(now - DAYS * 86400, int(stats.get("first_seen", 0)) - 12 * 3600)
 
 
-def players(platform):
+def players(platform, divs, apex=False):
+    """そのランク帯のプレイヤー（puuid）を集める。apex=True ならマスター以上も入れる。"""
     out = []
-    for a in APEX:
-        r = get(platform, f"/lol/league/v4/{a}/by-queue/RANKED_SOLO_5x5")
-        out += [e["puuid"] for e in (r or {}).get("entries", []) if e.get("puuid")]
-    for t, d in DIVS:
+    if apex:
+        for a in APEX:
+            r = get(platform, f"/lol/league/v4/{a}/by-queue/RANKED_SOLO_5x5")
+            out += [e["puuid"] for e in (r or {}).get("entries", []) if e.get("puuid")]
+    for t, d in divs:
         for page in range(1, PAGES + 1):
             r = get(platform, f"/lol/league/v4/entries/RANKED_SOLO_5x5/{t}/{d}", {"page": page})
             out += [e["puuid"] for e in (r or []) if e.get("puuid")]
-    print(f"{platform}: {len(out)} players", flush=True)
+    print(f"{platform}: {len(out)} players ({divs[0][0]}..{divs[-1][0]}{' + apex' if apex else ''})", flush=True)
     return out
 
 
@@ -336,24 +359,50 @@ def prune(builds):
                     b[k] = dict(sorted(b[k].items(), key=lambda kv: -kv[1][0])[:n])
 
 
-def save(patch, stats, seen, builds=None):
-    (DATA / "patches").mkdir(parents=True, exist_ok=True)
-    (DATA / "seen").mkdir(parents=True, exist_ok=True)
-    stats["updated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    (DATA / "patches" / f"{patch}.json").write_text(
+def save(patch, stats, seen_stats, builds, seen_builds):
+    """勝率は data/stats/、ビルドは data/builds/ に保存する。
+    data/patches/ はエメラルド以上で勝率を数えていたころのもの。もう書き足さない（古いサイトのために残す）。"""
+    for d in ("stats", "seen", "builds"):
+        (DATA / d).mkdir(parents=True, exist_ok=True)
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    stats["updated"] = now
+    stats["tier"] = STAT_TIER
+    (DATA / "stats" / f"{patch}.json").write_text(
         json.dumps(stats, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (DATA / "seen" / f"{patch}.txt").write_text("\n".join(sorted(seen)), encoding="utf-8")
-    if builds is not None:
-        (DATA / "builds").mkdir(parents=True, exist_ok=True)
-        prune(builds)
-        (DATA / "builds" / f"{patch}.json").write_text(
-            json.dumps(builds, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (DATA / "seen" / f"{patch}-stats.txt").write_text("\n".join(sorted(seen_stats)), encoding="utf-8")
+    prune(builds)
+    (DATA / "builds" / f"{patch}.json").write_text(
+        json.dumps(builds, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (DATA / "seen" / f"{patch}.txt").write_text("\n".join(sorted(seen_builds)), encoding="utf-8")
     idx = load_json(DATA / "index.json", {"patches": []})
-    idx["patches"] = [p for p in idx["patches"] if p["patch"] != patch]
-    idx["patches"].append({"patch": patch, "matches": stats["matches"], "updated": stats["updated"]})
-    idx["patches"].sort(key=lambda p: [int(x) for x in p["patch"].split(".")], reverse=True)
-    idx.update({"platforms": PLATFORMS, "tier": "EMERALD+", "queue": QUEUE})
+    st = [p for p in idx.get("stats", []) if p["patch"] != patch]
+    st.append({"patch": patch, "matches": stats["matches"], "updated": now})
+    st.sort(key=lambda p: [int(x) for x in p["patch"].split(".")], reverse=True)
+    idx["stats"] = st
+    idx.update({"platforms": PLATFORMS, "queue": QUEUE, "stats_tier": STAT_TIER, "build_tier": BUILD_TIER})
     (DATA / "index.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def crawl(label, pool, seen, since, minutes, on_match):
+    """pool のプレイヤーの最近の試合を minutes 分だけ（全体の残り時間を超えない範囲で）読み、on_match に渡す。
+    100試合ごとに yield するので、呼ぶ側はそこで保存する。"""
+    end = time.time() + minutes * 60
+    new = 0
+    for i, puuid in enumerate(pool):
+        if time_left() < 60 or time.time() > end:
+            break
+        ids = get(ROUTING, f"/lol/match/v5/matches/by-puuid/{puuid}/ids",
+                  {"queue": QUEUE, "type": "ranked", "startTime": since, "count": 20}) or []
+        for mid in ids:
+            if mid in seen or time_left() < 60 or time.time() > end:
+                continue
+            seen.add(mid)
+            if on_match(mid, puuid):
+                new += 1
+                if new % 100 == 0:
+                    print(f"  {label}: +{new} matches (players {i + 1}/{len(pool)}, {time_left() / 60:.0f} min left)", flush=True)
+                    yield new
+    print(f"{label}: +{new} matches", flush=True)
 
 
 def main():
@@ -366,52 +415,56 @@ def main():
     load_items(version)
     print(f"items: {len(LEGEND)} completed, {len(BOOTS)} boots", flush=True)
     update_difficulty()
-    print(f"patch {patch}, platforms {PLATFORMS}, {MAX_MINUTES} min", flush=True)
-    stats = load_json(DATA / "patches" / f"{patch}.json",
-                      {"patch": patch, "matches": 0, "lanes": {}, "duo": {}})
-    # ban は途中から集計を始めたので、分母（ban を数えた試合数）を別に持つ
-    stats.setdefault("bans", {})
-    stats.setdefault("ban_matches", 0)
-    # このパッチを最初に見つけた時刻。すでに集め始めているパッチには制限をかけない
-    stats.setdefault("first_seen", 0 if stats["matches"] else int(time.time()))
-    # これまでの試合は全レーンを数えていたので、レーンごとの分母は試合数と同じ
-    for L in stats["lanes"].values():
-        L.setdefault("n", stats["matches"])
+    print(f"patch {patch}, platforms {PLATFORMS}, {MAX_MINUTES} min (builds {BUILD_SHARE:.0%})", flush=True)
+    stats = load_json(DATA / "stats" / f"{patch}.json",
+                      {"patch": patch, "matches": 0, "lanes": {}, "duo": {}, "bans": {}, "ban_matches": 0})
+    # このパッチを最初に見つけた時刻。すでに集め始めているパッチには制限をかけない。
+    # 勝率をシルバー〜プラチナに切り替えたパッチでは、エメラルド以上で集めていたころの記録（data/patches/）を引き継ぐ
+    legacy = load_json(DATA / "patches" / f"{patch}.json", {})
+    stats.setdefault("first_seen", legacy.get("first_seen", 0) if legacy.get("matches")
+                     else 0 if stats["matches"] else int(time.time()))
     builds = load_json(DATA / "builds" / f"{patch}.json", {})
-    seen_path = DATA / "seen" / f"{patch}.txt"
-    seen = set(seen_path.read_text(encoding="utf-8").split()) if seen_path.exists() else set()
+
+    def load_seen(name):
+        path = DATA / "seen" / name
+        return set(path.read_text(encoding="utf-8").split()) if path.exists() else set()
+
+    # 試合IDの「もう見た」は勝率用とビルド用で別々に持つ（同じ試合が両方に入ってもよい）
+    seen_stats, seen_builds = load_seen(f"{patch}-stats.txt"), load_seen(f"{patch}.txt")
     before = stats["matches"]
+    since = window_start(stats, int(time.time()))
+
+    def stat_match(mid, seed):
+        return count_match(get(ROUTING, f"/lol/match/v5/matches/{mid}"), patch, stats=stats, seed=seed) is not None
+
+    def build_match(mid, seed):
+        targets = count_match(get(ROUTING, f"/lol/match/v5/matches/{mid}"), patch, seed=seed, builds=builds)
+        if targets is None:
+            return False
+        if targets and random.random() < TIMELINE_RATE:
+            tl = get(ROUTING, f"/lol/match/v5/matches/{mid}/timeline")
+            if tl:
+                count_timeline(tl, targets)
+        return True
+
     try:
-        pool = [pu for pf in PLATFORMS for pu in players(pf)]
+        # 1. ビルド用：エメラルド以上（全体の BUILD_SHARE ぶんの時間だけ）
+        pool = [pu for pf in PLATFORMS for pu in players(pf, BUILD_DIVS, apex=True)]
         random.shuffle(pool)
-        since = window_start(stats, int(time.time()))
-        new = 0
-        for i, puuid in enumerate(pool):
-            if time_left() < 60:
-                print("time limit reached", flush=True)
-                break
-            ids = get(ROUTING, f"/lol/match/v5/matches/by-puuid/{puuid}/ids",
-                      {"queue": QUEUE, "type": "ranked", "startTime": since, "count": 20}) or []
-            for mid in ids:
-                if mid in seen or time_left() < 60:
-                    continue
-                seen.add(mid)
-                targets = count_match(get(ROUTING, f"/lol/match/v5/matches/{mid}"), patch, stats, seed=puuid, builds=builds)
-                if targets is not None:
-                    new += 1
-                    if targets and random.random() < TIMELINE_RATE:
-                        tl = get(ROUTING, f"/lol/match/v5/matches/{mid}/timeline")
-                        if tl:
-                            count_timeline(tl, targets)
-                    if new % 100 == 0:
-                        save(patch, stats, seen, builds)
-                        print(f"  +{new} matches (players {i + 1}/{len(pool)}, {time_left() / 60:.0f} min left)", flush=True)
+        for _ in crawl("builds", pool, seen_builds, since, MAX_MINUTES * BUILD_SHARE, build_match):
+            save(patch, stats, seen_stats, builds, seen_builds)
+        save(patch, stats, seen_stats, builds, seen_builds)
+        # 2. 勝率用：シルバー〜プラチナ（残りの時間ぜんぶ）
+        pool = [pu for pf in PLATFORMS for pu in players(pf, STAT_DIVS)]
+        random.shuffle(pool)
+        for _ in crawl("stats", pool, seen_stats, since, MAX_MINUTES, stat_match):
+            save(patch, stats, seen_stats, builds, seen_builds)
     except KeyError_ as e:
-        save(patch, stats, seen, builds)
+        save(patch, stats, seen_stats, builds, seen_builds)
         sys.exit(f"APIキーが無効か期限切れです (HTTP {e}). GitHub の Settings → Secrets で RIOT_API_KEY を更新してください。"
                  f" ここまでの {stats['matches'] - before} 試合は保存しました。")
-    save(patch, stats, seen, builds)
-    print(f"done: +{stats['matches'] - before} matches, total {stats['matches']} for patch {patch}", flush=True)
+    save(patch, stats, seen_stats, builds, seen_builds)
+    print(f"done: +{stats['matches'] - before} stat matches, total {stats['matches']} for patch {patch}", flush=True)
 
 
 if __name__ == "__main__":
