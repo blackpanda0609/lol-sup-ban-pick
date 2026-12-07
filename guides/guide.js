@@ -7,7 +7,7 @@ const GD=window.GUIDE;
 if(!document.querySelector("link[rel=icon]")){const l=document.createElement("link");l.rel="icon";l.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1c4.5 4.5 7 8 7 11.5a7 7 0 0 1-14 0C9 9 11.5 5.5 16 1z' fill='%23855400'/%3E%3Cellipse cx='16' cy='13' rx='4' ry='2.6' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='13' r='1.4' fill='%23855400'/%3E%3Crect x='14.6' y='19' width='2.8' height='8' rx='1' fill='%23855400'/%3E%3Cpath d='M9 31h14l-2.5-4h-9z' fill='%23855400'/%3E%3C/svg%3E";document.head.appendChild(l);}
 const DATA_BASES=["../data/","https://raw.githubusercontent.com/blackpanda0609/lol-sup-ban-pick/main/data/"];
 const DDC="https://ddragon.leagueoflegends.com/cdn";
-let DD="16.23.1",C=null;
+let DD="16.23.1",C=null,TIER="シルバー〜プラチナ";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const getJSON=(u,o)=>fetch(u,o).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
@@ -91,7 +91,7 @@ $("app").innerHTML=`
   ${window.guideOthersHTML?window.guideOthersHTML(GD.slug):""}
 </section>
 <footer>
-  <p id="src">数字は BPノート の集計（JP・KR エメラルド以上のソロランク）です。スキルの名前・CD・アイコンは Riot の Data Dragon から。試合数の少ない数字は参考程度に見てください。</p>
+  <p id="src">数字は BPノート の集計（JP・KR のソロランク）です。スキルの名前・CD・アイコンは Riot の Data Dragon から。試合数の少ない数字は参考程度に見てください。</p>
   <p>BPノートは Riot Games の承認を受けたものではなく、Riot Games やその関係者の見解・意見を反映するものではありません。League of Legends および Riot Games は Riot Games, Inc. の商標または登録商標です。League of Legends © Riot Games, Inc.</p>
 </footer>`;
 
@@ -110,7 +110,7 @@ function drawData(ST,B,ITEMS,NAMES){
   $("f-wr").textContent=pct(r[1],r[0]);$("f-wr").className=r[1]/r[0]>=.5?"up":"dn";
   $("f-g").textContent=N(r[0]);$("f-pr").textContent=(r[0]/tot*100).toFixed(1)+"%";$("f-ban").textContent=(((ST.bans||{})[GD.key]||0)/bm*100).toFixed(1)+"%";
   const d=new Date(ST.updated);$("st").textContent=`パッチ ${ST.patch}・${isNaN(d)?"":`${d.getMonth()+1}/${d.getDate()}更新`}`;
-  $("src").textContent=`数字は BPノート の集計（JP・KR エメラルド以上のソロランク、パッチ${ST.patch}、${PLAB}の${GD.name} ${N(r[0])}試合）です。スキルの名前・CD・アイコンは Riot の Data Dragon（${DD}）から。試合数の少ない数字は参考程度に見てください。`;
+  $("src").textContent=`勝率などの数字は BPノート の集計（JP・KR ${TIER}のソロランク、パッチ${ST.patch}、${PLAB}の${GD.name} ${N(r[0])}試合）、ビルドはエメラルド以上の試合からです。スキルの名前・CD・アイコンは Riot の Data Dragon（${DD}）から。試合数の少ない数字は参考程度に見てください。`;
   // 試合時間ごとの勝率
   const t=(L.time||{})[GD.key];
   if(t){const lab=["25分未満","25〜30分","30〜35分","35分以上"];
@@ -162,8 +162,11 @@ drawSkills();
   for(const base of DATA_BASES){
     try{
       const idx=await getJSON(base+"index.json",{cache:"no-cache"});
-      let p=idx.patches[0];if(p.matches<1000&&idx.patches[1]&&idx.patches[1].matches>p.matches)p=idx.patches[1];
-      const ST=await getJSON(base+`patches/${p.patch}.json`,{cache:"no-cache"});
+      // 勝率はシルバー〜プラチナ（data/stats/）。まだ少ないうちはエメラルド以上（data/patches/）を使う
+      const useNew=(idx.stats||[]).some(x=>x.matches>=1000),list=useNew?idx.stats:idx.patches;
+      TIER=useNew?"シルバー〜プラチナ":"エメラルド以上";
+      let p=list[0];if(p.matches<1000&&list[1]&&list[1].matches>p.matches)p=list[1];
+      const ST=await getJSON(base+`${useNew?"stats":"patches"}/${p.patch}.json`,{cache:"no-cache"});
       let B=null;try{B=await getJSON(base+`builds/${p.patch}.json`,{cache:"no-cache"});}catch(e){}
       drawData(ST,B,ITEMS,NAMES);return;
     }catch(e){}
