@@ -2,11 +2,40 @@
 :root{--bg:#e2eaf2;--surface:#f7f8fa;--fg:#1e2430;--muted:#4f5966;--line:#c8d3e0;--accent:#855400;--accent-soft:#f5e9cf;--good:#1a58a8;--bad:#a8241c;
   --bg-top:#b9d6f2;--bg-mid:#d9e7f5;--bg-bot:#edf1f6;--shadow:0 8px 28px -6px rgba(40,80,140,.18),0 2px 6px -1px rgba(20,28,40,.06);
   --display:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;--body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1222;--surface:#1c2333;--fg:#e9ecf2;--muted:#a9b1bf;--line:#343f55;--accent:#f0c25a;--accent-soft:#3a3018;--good:#5aa9ff;--bad:#ef6b5c;--bg-top:#050914;--bg-mid:#0a1124;--bg-bot:#111a30;--shadow:0 8px 28px -4px rgba(0,0,0,.55),0 0 0 1px rgba(150,180,255,.05);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1222;--surface:#1c2333;--fg:#e9ecf2;--muted:#a9b1bf;--line:#343f55;--accent:#f0c25a;--accent-soft:#3a3018;--good:#5aa9ff;--bad:#ef6b5c;--bg-top:#050914;--bg-mid:#0a1124;--bg-bot:#111a30;--shadow:0 8px 28px -4px rgba(0,0,0,.55),0 0 0 1px rgba(150,180,255,.05);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1222;--surface:#1c2333;--fg:#e9ecf2;--muted:#a9b1bf;--line:#343f55;--accent:#f0c25a;--accent-soft:#3a3018;--good:#5aa9ff;--bad:#ef6b5c;--bg-top:#02040c;--bg-mid:#070c22;--bg-bot:#151a3a;--sky-a:var(--stars-fine);--sky-a-size:260px 260px;--sky-b:var(--stars-bright);--sky-b-size:430px 430px;--sky-glow:var(--night-glow);--panel-a:82%;--shadow:0 8px 28px -4px rgba(0,0,0,.55),0 0 0 1px rgba(150,180,255,.05);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1222;--surface:#1c2333;--fg:#e9ecf2;--muted:#a9b1bf;--line:#343f55;--accent:#f0c25a;--accent-soft:#3a3018;--good:#5aa9ff;--bad:#ef6b5c;--bg-top:#02040c;--bg-mid:#070c22;--bg-bot:#151a3a;--sky-a:var(--stars-fine);--sky-a-size:260px 260px;--sky-b:var(--stars-bright);--sky-b-size:430px 430px;--sky-glow:var(--night-glow);--panel-a:82%;--shadow:0 8px 28px -4px rgba(0,0,0,.55),0 0 0 1px rgba(150,180,255,.05);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
-body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 35%,var(--bg-bot) 100%) fixed;background-color:var(--bg-bot);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.7;overflow-x:clip}
+/* 背景の模様（文字の下に敷くだけ）。ライトは白い雲、ダークは夜空：
+   細かい星（静止）＋明るい星（ゆっくりまたたく）＋天の川の帯＋右上の月明かり。長い値は1か所にまとめ、ダークのときだけ --sky-* に入れる */
+:root{
+  --clouds:radial-gradient(ellipse 55% 24% at 14% 6%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 60% 26% at 84% 10%,rgba(255,255,250,.6) 0%,rgba(255,255,250,0) 72%),
+    radial-gradient(ellipse 45% 20% at 50% 24%,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 70%);
+  --stars-fine:radial-gradient(circle at 7% 12%,rgba(230,238,255,.85) 0 1px,transparent 1.6px),radial-gradient(circle at 23% 41%,rgba(230,238,255,.55) 0 .8px,transparent 1.4px),
+    radial-gradient(circle at 38% 8%,rgba(230,238,255,.7) 0 1px,transparent 1.6px),radial-gradient(circle at 52% 63%,rgba(255,226,160,.6) 0 .9px,transparent 1.5px),
+    radial-gradient(circle at 66% 27%,rgba(230,238,255,.75) 0 1.1px,transparent 1.7px),radial-gradient(circle at 81% 52%,rgba(230,238,255,.5) 0 .8px,transparent 1.4px),
+    radial-gradient(circle at 93% 15%,rgba(230,238,255,.8) 0 1px,transparent 1.6px),radial-gradient(circle at 14% 78%,rgba(230,238,255,.6) 0 .9px,transparent 1.5px),
+    radial-gradient(circle at 44% 89%,rgba(230,238,255,.5) 0 .8px,transparent 1.4px),radial-gradient(circle at 71% 84%,rgba(255,226,160,.55) 0 .9px,transparent 1.5px),
+    radial-gradient(circle at 89% 72%,rgba(230,238,255,.7) 0 1px,transparent 1.6px),radial-gradient(circle at 30% 24%,rgba(230,238,255,.45) 0 .7px,transparent 1.3px),
+    radial-gradient(circle at 58% 44%,rgba(230,238,255,.4) 0 .7px,transparent 1.3px),radial-gradient(circle at 4% 55%,rgba(230,238,255,.5) 0 .8px,transparent 1.4px);
+  --stars-bright:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 1.4px,rgba(200,215,255,.25) 2.4px,transparent 5px),
+    radial-gradient(circle at 61% 11%,rgba(255,238,190,.95) 0 1.5px,rgba(255,220,150,.25) 2.6px,transparent 5.5px),
+    radial-gradient(circle at 84% 46%,rgba(255,255,255,.9) 0 1.3px,rgba(200,215,255,.22) 2.4px,transparent 5px),
+    radial-gradient(circle at 35% 67%,rgba(255,255,255,.85) 0 1.2px,rgba(200,215,255,.2) 2.2px,transparent 4.5px),
+    radial-gradient(circle at 72% 88%,rgba(255,238,190,.85) 0 1.3px,rgba(255,220,150,.2) 2.4px,transparent 5px),
+    radial-gradient(circle at 6% 92%,rgba(255,255,255,.8) 0 1.2px,rgba(200,215,255,.2) 2.2px,transparent 4.5px);
+  --night-glow:radial-gradient(circle at 86% 7%,rgba(255,236,190,.18) 0,rgba(255,236,190,.06) 8%,transparent 22%),
+    linear-gradient(118deg,transparent 26%,rgba(110,130,255,.06) 40%,rgba(185,165,255,.11) 50%,rgba(110,130,255,.06) 60%,transparent 74%);
+  --sky-a:var(--clouds); --sky-a-size:100% 100%; --panel-a:100%; --sky-b:none; --sky-b-size:auto; --sky-glow:linear-gradient(transparent,transparent);
+}
+body{margin:0;min-height:100vh;background:var(--sky-glow) fixed,linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 40%,var(--bg-bot) 100%) fixed;background-color:var(--bg-bot);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.7;overflow-x:clip}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
+body::before{background-image:var(--sky-a);background-size:var(--sky-a-size)}
+body::after{background-image:var(--sky-b);background-size:var(--sky-b-size);animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+.wrap{position:relative;z-index:1}
 h1,h2{font-family:var(--display);font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
 h1{font-size:clamp(28px,4.5vw,40px)}
 h2{font-size:clamp(20px,2.6vw,24px);margin-bottom:4px}
@@ -36,6 +65,7 @@ a{color:inherit}
 .wins-h{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
 nav.jump{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--bg-mid) 88%,transparent);backdrop-filter:blur(6px)}
 .hero,.card{box-shadow:var(--shadow)}
+body .hero,body .card{background-color:color-mix(in srgb,var(--surface) var(--panel-a),transparent);backdrop-filter:blur(1.5px)}
 nav.jump a{flex:none;text-decoration:none;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--surface)}
 nav.jump a:hover,nav.jump a:focus-visible{color:var(--fg);border-color:var(--muted);outline:none}
 section{padding:22px 0 6px}

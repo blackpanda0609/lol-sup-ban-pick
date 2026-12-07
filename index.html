@@ -35,7 +35,8 @@ try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0c1222; --surface:#1c2333; --fg:#e9ecf2; --muted:#a9b1bf; --line:#343f55;
   --accent:#f0c25a; --accent-soft:#3a3018;
-  --bg-top:#050914; --bg-mid:#0a1124; --bg-bot:#111a30;
+  --bg-top:#02040c; --bg-mid:#070c22; --bg-bot:#151a3a;
+  --sky-a:var(--stars-fine); --sky-a-size:260px 260px; --sky-b:var(--stars-bright); --sky-b-size:430px 430px; --sky-glow:var(--night-glow); --panel-a:82%;
   --shadow:0 8px 28px -4px rgba(0,0,0,.55),0 0 0 1px rgba(150,180,255,.05);
   --engage:#ef6b5c; --catch:#b48de6; --tank:#8fb3d9; --ench:#5cc9a2; --mage:#eb9a4f;
   --dmg-ad:#ff5446; --dmg-ap:#5cc6ff; --dmg-true:#f4f6f8;
@@ -43,7 +44,8 @@ try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document
 :root[data-theme="dark"]{
   --bg:#0c1222; --surface:#1c2333; --fg:#e9ecf2; --muted:#a9b1bf; --line:#343f55;
   --accent:#f0c25a; --accent-soft:#3a3018;
-  --bg-top:#050914; --bg-mid:#0a1124; --bg-bot:#111a30;
+  --bg-top:#02040c; --bg-mid:#070c22; --bg-bot:#151a3a;
+  --sky-a:var(--stars-fine); --sky-a-size:260px 260px; --sky-b:var(--stars-bright); --sky-b-size:430px 430px; --sky-glow:var(--night-glow); --panel-a:82%;
   --shadow:0 8px 28px -4px rgba(0,0,0,.55),0 0 0 1px rgba(150,180,255,.05);
   --engage:#ef6b5c; --catch:#b48de6; --tank:#8fb3d9; --ench:#5cc9a2; --mage:#eb9a4f;
   --dmg-ad:#ff5446; --dmg-ap:#5cc6ff; --dmg-true:#f4f6f8;
@@ -51,27 +53,40 @@ try{const t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark")document
 [hidden]{display:none!important}
 /* 見た目には出さず、読み上げには残す（選んでいるタブと同じ内容の見出しなど） */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 35%,var(--bg-bot) 100%) fixed;background-color:var(--bg-bot);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.65;position:relative}
-/* 背景の模様：ライトは白い雲、ダークは夜空の星（白と金の小さな点）。文字の下に敷くだけ */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:
-  radial-gradient(ellipse 55% 24% at 14% 6%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 70%),
-  radial-gradient(ellipse 60% 26% at 84% 10%,rgba(255,255,250,.6) 0%,rgba(255,255,250,0) 72%),
-  radial-gradient(ellipse 45% 20% at 50% 24%,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 70%)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background-image:
-  radial-gradient(1.5px 1.5px at 12% 9%,rgba(225,235,255,.8) 50%,transparent 100%),radial-gradient(1px 1px at 27% 18%,rgba(240,210,120,.75) 50%,transparent 100%),
-  radial-gradient(1.5px 1.5px at 45% 7%,rgba(225,235,255,.6) 50%,transparent 100%),radial-gradient(1px 1px at 63% 15%,rgba(240,210,120,.7) 50%,transparent 100%),
-  radial-gradient(2px 2px at 79% 8%,rgba(225,235,255,.7) 50%,transparent 100%),radial-gradient(1px 1px at 91% 22%,rgba(240,210,120,.6) 50%,transparent 100%),
-  radial-gradient(1.5px 1.5px at 8% 38%,rgba(225,235,255,.5) 50%,transparent 100%),radial-gradient(1px 1px at 95% 46%,rgba(225,235,255,.5) 50%,transparent 100%),
-  radial-gradient(ellipse 70% 30% at 50% 0%,rgba(110,140,230,.10) 0%,transparent 70%)}}
-:root[data-theme="dark"] body::before{background-image:
-  radial-gradient(1.5px 1.5px at 12% 9%,rgba(225,235,255,.8) 50%,transparent 100%),radial-gradient(1px 1px at 27% 18%,rgba(240,210,120,.75) 50%,transparent 100%),
-  radial-gradient(1.5px 1.5px at 45% 7%,rgba(225,235,255,.6) 50%,transparent 100%),radial-gradient(1px 1px at 63% 15%,rgba(240,210,120,.7) 50%,transparent 100%),
-  radial-gradient(2px 2px at 79% 8%,rgba(225,235,255,.7) 50%,transparent 100%),radial-gradient(1px 1px at 91% 22%,rgba(240,210,120,.6) 50%,transparent 100%),
-  radial-gradient(1.5px 1.5px at 8% 38%,rgba(225,235,255,.5) 50%,transparent 100%),radial-gradient(1px 1px at 95% 46%,rgba(225,235,255,.5) 50%,transparent 100%),
-  radial-gradient(ellipse 70% 30% at 50% 0%,rgba(110,140,230,.10) 0%,transparent 70%)}
+/* 背景の模様（文字の下に敷くだけ）。ライトは白い雲、ダークは夜空：
+   細かい星（静止）＋明るい星（ゆっくりまたたく）＋天の川の帯＋右上の月明かり。長い値は1か所にまとめ、ダークのときだけ --sky-* に入れる */
+:root{
+  --clouds:radial-gradient(ellipse 55% 24% at 14% 6%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 60% 26% at 84% 10%,rgba(255,255,250,.6) 0%,rgba(255,255,250,0) 72%),
+    radial-gradient(ellipse 45% 20% at 50% 24%,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 70%);
+  --stars-fine:radial-gradient(circle at 7% 12%,rgba(230,238,255,.85) 0 1px,transparent 1.6px),radial-gradient(circle at 23% 41%,rgba(230,238,255,.55) 0 .8px,transparent 1.4px),
+    radial-gradient(circle at 38% 8%,rgba(230,238,255,.7) 0 1px,transparent 1.6px),radial-gradient(circle at 52% 63%,rgba(255,226,160,.6) 0 .9px,transparent 1.5px),
+    radial-gradient(circle at 66% 27%,rgba(230,238,255,.75) 0 1.1px,transparent 1.7px),radial-gradient(circle at 81% 52%,rgba(230,238,255,.5) 0 .8px,transparent 1.4px),
+    radial-gradient(circle at 93% 15%,rgba(230,238,255,.8) 0 1px,transparent 1.6px),radial-gradient(circle at 14% 78%,rgba(230,238,255,.6) 0 .9px,transparent 1.5px),
+    radial-gradient(circle at 44% 89%,rgba(230,238,255,.5) 0 .8px,transparent 1.4px),radial-gradient(circle at 71% 84%,rgba(255,226,160,.55) 0 .9px,transparent 1.5px),
+    radial-gradient(circle at 89% 72%,rgba(230,238,255,.7) 0 1px,transparent 1.6px),radial-gradient(circle at 30% 24%,rgba(230,238,255,.45) 0 .7px,transparent 1.3px),
+    radial-gradient(circle at 58% 44%,rgba(230,238,255,.4) 0 .7px,transparent 1.3px),radial-gradient(circle at 4% 55%,rgba(230,238,255,.5) 0 .8px,transparent 1.4px);
+  --stars-bright:radial-gradient(circle at 18% 22%,rgba(255,255,255,.95) 0 1.4px,rgba(200,215,255,.25) 2.4px,transparent 5px),
+    radial-gradient(circle at 61% 11%,rgba(255,238,190,.95) 0 1.5px,rgba(255,220,150,.25) 2.6px,transparent 5.5px),
+    radial-gradient(circle at 84% 46%,rgba(255,255,255,.9) 0 1.3px,rgba(200,215,255,.22) 2.4px,transparent 5px),
+    radial-gradient(circle at 35% 67%,rgba(255,255,255,.85) 0 1.2px,rgba(200,215,255,.2) 2.2px,transparent 4.5px),
+    radial-gradient(circle at 72% 88%,rgba(255,238,190,.85) 0 1.3px,rgba(255,220,150,.2) 2.4px,transparent 5px),
+    radial-gradient(circle at 6% 92%,rgba(255,255,255,.8) 0 1.2px,rgba(200,215,255,.2) 2.2px,transparent 4.5px);
+  --night-glow:radial-gradient(circle at 86% 7%,rgba(255,236,190,.18) 0,rgba(255,236,190,.06) 8%,transparent 22%),
+    linear-gradient(118deg,transparent 26%,rgba(110,130,255,.06) 40%,rgba(185,165,255,.11) 50%,rgba(110,130,255,.06) 60%,transparent 74%);
+  --sky-a:var(--clouds); --sky-a-size:100% 100%; --panel-a:100%; --sky-b:none; --sky-b-size:auto; --sky-glow:linear-gradient(transparent,transparent);
+}
+body{margin:0;min-height:100vh;background:var(--sky-glow) fixed,linear-gradient(180deg,var(--bg-top) 0%,var(--bg-mid) 40%,var(--bg-bot) 100%) fixed;background-color:var(--bg-bot);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.65;position:relative}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
+body::before{background-image:var(--sky-a);background-size:var(--sky-a-size)}
+body::after{background-image:var(--sky-b);background-size:var(--sky-b-size);animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
 body>*{position:relative;z-index:1}
 /* 大きな面（ステップ・タブ・状態・Tier表）は線＋影で背景から浮かせる */
 .step,.tabs,.status,.tbl{box-shadow:var(--shadow)}
+/* ダークでは大きな面を少しだけ透かして、後ろの星を見せる（文字のコントラストは保つ） */
+body .step,body .tabs,body .status{background-color:color-mix(in srgb,var(--surface) var(--panel-a),transparent);backdrop-filter:blur(1.5px)}
 .step{border-radius:14px}
 .wrap{max-width:1120px;margin:0 auto;padding:18px 16px 64px;display:grid;gap:16px}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,4vw,32px);line-height:1.2;margin:0;text-wrap:balance}
