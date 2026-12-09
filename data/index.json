@@ -29,6 +29,11 @@
  "queue": 420,
  "stats": [
   {
+   "patch": "16.24",
+   "matches": 676,
+   "updated": "2026-12-09T09:08:32Z"
+  },
+  {
    "patch": "16.23",
    "matches": 15285,
    "updated": "2026-12-08T23:55:05Z"
